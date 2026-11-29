@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kruthin Raj — Software Engineer</title>
+<meta name="description" content="Kruthin Raj — software engineer from Chittoor, India. Spring Boot, React, API test automation. Currently interning at ParkingBase.">
+<meta name="author" content="Kundanam Kruthin Raj">
+<meta property="og:title" content="Kruthin Raj — Software Engineer">
+<meta property="og:description" content="Software engineer from Chittoor, India. Spring Boot, React, API test automation.">
+<meta property="og:type" content="website">
+<!-- swap for an absolute https:// URL once the domain is live, or link previews won't resolve it -->
+<meta property="og:image" content="kruthin-photo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' fill='%23f4f1e8'/><g fill='none' stroke='%23d8503a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M14 11 6 20l8 9'/><path d='M26 11l8 9-8 9'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Instrument+Sans:ital,wght@0,400..600;1,400..500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Kruthin Raj — home">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path class="mark-l" d="M14 11 6 20l8 9"/>
+      <path class="mark-r" d="M26 11l8 9-8 9"/>
+      <path class="mark-s" d="M23 8 17 32"/>
+    </svg>
+  </a>
+  <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="menu">
+    <span class="navtoggle-txt" data-open="Close" data-closed="Menu">Menu</span>
+  </button>
+  <a class="hire" href="mailto:kruthin123@gmail.com?subject=Let%27s%20work%20together&amp;body=Hi%20Kruthin%2C%0A%0A">
+    <svg class="hire-dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 20 7 23l4-2.6"/></svg>
+    <span>Hire me</span>
+  </a>
+</header>
+
+<nav class="menu" id="menu" hidden>
+  <ul class="menu-social">
+    <li><span class="rule"></span></li>
+    <li><a href="https://github.com/Kruthin-Raj" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-1-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8a2 2 0 0 1 .6-1.3c-2.2-.3-4.6-1.1-4.6-5a4 4 0 0 1 1-2.7 3.7 3.7 0 0 1 .2-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.7 3.7 0 0 1 .1 2.7 4 4 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5a2.3 2.3 0 0 1 .7 1.8v2.6c0 .3.2.6.7.5A10.2 10.2 0 0 0 12 1.8z"/></svg></a></li>
+    <li><a href="https://linkedin.com/in/kruthin-raj" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.5 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM3 8.5h3V21H3zM9 8.5h2.9v1.7a3.2 3.2 0 0 1 2.9-1.6c3 0 3.7 2 3.7 4.6V21h-3v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9z"/></svg></a></li>
+    <li><a href="mailto:kruthin123@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2.5 5.5h19v13h-19z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m2.5 6.5 9.5 7 9.5-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+  </ul>
+  <ol class="menu-list">
+    <li><a href="#top"><span>Home</span></a><p>Back to the top of the page.</p></li>
+    <li><a href="#work"><span>Work</span></a><p>Four things I designed, shipped and maintain.</p></li>
+    <li><a href="#now"><span>Now</span></a><p>What I'm building at ParkingBase today.</p></li>
+    <li><a href="#toolkit"><span>Toolkit</span></a><p>The languages and tools I actually reach for.</p></li>
+    <li><a href="#about"><span>About</span></a><p>Where I study and where I came from.</p></li>
+  </ol>
+</nav>
+
+<main id="top">
+
+  <!-- ───────────── hero ───────────── -->
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 class="reveal">Hi, my<br>name is <em>Kruthin<span class="dot">.</span></em></h1>
+      <p class="lede reveal" data-d="1">I'm a <strong>software engineer</strong> from Chittoor, India — currently writing the API test automation layer for a production multi-tenant SaaS platform at ParkingBase.</p>
+      <div class="hero-meta reveal" data-d="2">
+        <span class="status"><i></i>Open to internships &amp; new grad roles</span>
+      </div>
+    </div>
+
+    <div class="hero-art reveal" data-d="1">
+      <div class="hatch-block" aria-hidden="true"></div>
+      <!-- edges are feathered into the image's own alpha; fades out on scroll -->
+      <picture>
+        <source srcset="kruthin-photo.webp" type="image/webp">
+        <img class="avatar" id="avatar" src="kruthin-photo.png" width="1100" height="1469"
+             alt="Kruthin Raj" fetchpriority="high" decoding="async">
+      </picture>
+
+
+    </div>
+
+    <a class="scrollcue" href="#now"><span>Scroll</span><i></i></a>
+  </section>
+
+  <span class="edgetext" aria-hidden="true">© MMXXVI · Made in Chittoor</span>
+
+  <!-- ───────────── now ───────────── -->
+  <section class="band" id="now">
+    <div class="wrap">
+      <header class="sechead reveal">
+        <span class="eyebrow">01 — Currently</span>
+        <h2>What I'm<br>building <em>now</em>.</h2>
+      </header>
+
+      <article class="role reveal">
+        <div class="role-meta">
+          <h3>Software Engineering Intern</h3>
+          <p class="org">ParkingBase</p>
+          <p class="when"><time datetime="2026-06">Jun 2026</time> → Present</p>
+          <ul class="chips">
+            <li>Spring Boot</li><li>REST Assured</li><li>Testcontainers</li><li>Gradle</li><li>React</li>
+          </ul>
+        </div>
+        <div class="role-body">
+          <p>ParkingBase runs a multi-tenant parking SaaS handling live payment data. When I joined, the Spring&nbsp;Boot backend had no automated API tests at all — every endpoint was verified by hand.</p>
+          <p><strong>I became the first contributor to bring API test automation to it.</strong> Rather than bolt on a few scripts, I designed the foundation other people would build on: a reusable <code>BaseApiTest</code>, BDD-style specs that read like the ticket they came from, Testcontainers for real database isolation, JWT-authenticated coverage, and Gradle tagging so CI runs the right slice on every pull request.</p>
+          <p>Alongside that I close security findings flagged by Aikido across both the Spring&nbsp;Boot and Node.js&nbsp;/&nbsp;React services — authorization gaps, unbound query parameters, error handling that quietly swallowed failures. It's an Agile, Jira-driven team, so the work ships in reviewed increments.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────────── work ───────────── -->
+  <section class="band alt" id="work">
+    <div class="wrap">
+      <header class="sechead reveal">
+        <span class="eyebrow">02 — Selected work</span>
+        <h2>Four things I<br>shipped <em>end&nbsp;to&nbsp;end</em>.</h2>
+        <p class="sechead-note">Every one of these is designed, built, tested and deployed by me — not a tutorial follow-along.</p>
+      </header>
+
+      <div class="projects">
+
+        <article class="project reveal">
+          <div class="project-art">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <g class="pf"><path d="M12 108h136v10H12z"/><path d="M34 60h12v48H34zM114 60h12v48h-12z"/></g>
+              <g class="pl">
+                <path d="M8 108h144"/>
+                <path d="M12 118h136"/>
+                <path d="M34 54h12v64H34zM114 54h12v64h-12z"/>
+                <path d="M40 54C40 84 62 96 80 96s40-12 40-42"/>
+                <path d="M40 60 80 88 120 60"/><path d="M40 74 80 94 120 74"/>
+                <path d="M58 108v-9M80 108v-12M102 108v-9"/>
+                <path d="M34 44v10M114 44v10"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-copy">
+            <h3>SkillBridge<span class="dot">.</span></h3>
+            <p class="tagline">Campus freelancing &amp; skill-exchange marketplace</p>
+            <p>A verified-campus marketplace with three ways to trade work: paid tasks with <em>anonymous bidding</em>, direct skill exchange, and team finding. Search is typo-tolerant — a Damerau-Levenshtein engine, so "pyhton" still finds Python.</p>
+            <p>The part I'm proudest of: <strong>four platforms out of one codebase.</strong> Web, installable PWA, a native Android APK via Capacitor, and a portable Windows desktop launcher — all built by two GitHub Actions pipelines, with CodeRabbit reviewing every PR. Plus UPI settlement, SSE live alerts and an admin panel.</p>
+            <ul class="chips"><li>React 18</li><li>Vite</li><li>Express</li><li>Zod</li><li>Supabase</li><li>JWT</li><li>Capacitor</li><li>GitHub Actions</li></ul>
+            <div class="actions">
+              <a class="btn" href="https://skill-bridge-khaki-kappa.vercel.app" target="_blank" rel="noopener">Open live site</a>
+              <a class="btn btn-ghost" href="https://github.com/Kruthin-Raj/SkillBridge" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-art">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <g class="pf"><circle cx="34" cy="116" r="11"/><circle cx="126" cy="44" r="11"/></g>
+              <g class="pl">
+                <path d="M10 140h140" stroke-dasharray="6 7"/>
+                <path class="route" d="M34 116C60 116 52 86 76 84s24 24 50 20"/>
+                <circle cx="34" cy="116" r="11"/><circle cx="126" cy="44" r="11"/>
+                <path d="M34 116c-9-13-14-19-14-27a14 14 0 0 1 28 0c0 8-5 14-14 27z"/>
+                <path d="M126 44c-9-13-14-19-14-27a14 14 0 0 1 28 0c0 8-5 14-14 27z"/>
+                <circle cx="34" cy="90" r="4"/><circle cx="126" cy="18" r="4"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-copy">
+            <h3>EasyDel<span class="dot">.</span></h3>
+            <p class="tagline">Delivery route management for recurring beats</p>
+            <p>Most routing apps optimise a one-off trip. Delivery riders don't work that way — they run the <em>same beat</em> every week. So EasyDel lets a rider record a round simply by driving it once, then replays the optimised version on every later day. A whole beat shares by 8-character code.</p>
+            <p>Routing is nearest-neighbour construction refined by <strong>2-opt improvement</strong> over real OSRM road distances, sitting behind a swappable <code>RoutingProvider</code> so the algorithm can be replaced without touching the app. The Expo Android client is offline-first on WatermelonDB SQLite with idempotent sync — it works where the signal doesn't. 144 Vitest tests and CI E2E scripts back it.</p>
+            <ul class="chips"><li>Next.js 16</li><li>TypeScript</li><li>Expo</li><li>Prisma</li><li>PostgreSQL</li><li>MapLibre GL</li><li>OSRM</li><li>WatermelonDB</li></ul>
+            <div class="actions">
+              <a class="btn" href="https://easy-del-web.vercel.app/" target="_blank" rel="noopener">Open live site</a>
+              <a class="btn btn-ghost" href="https://github.com/Kruthin-Raj/EasyDel" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-art">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <g class="pf"><rect x="18" y="52" width="56" height="56" rx="9"/><rect x="88" y="52" width="56" height="56" rx="9"/></g>
+              <g class="pl">
+                <rect x="18" y="46" width="56" height="56" rx="9"/>
+                <rect x="88" y="46" width="56" height="56" rx="9"/>
+                <rect x="27" y="55" width="38" height="38" rx="5"/>
+                <rect x="97" y="55" width="38" height="38" rx="5"/>
+                <path d="M18 102v6h56v-6M88 102v6h56v-6"/>
+                <path class="bolt" d="M84 16 66 62h16l-8 36 26-48H84l10-34z"/>
+                <path d="M36 124h88" stroke-dasharray="5 6"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-copy">
+            <h3>TypeBrawl<span class="dot">.</span></h3>
+            <p class="tagline">Real-time multiplayer typing game</p>
+            <p>A Socket.IO game server that keeps live typing battles in sync across players — <em>Word Blitz</em>, turn-based <em>Bomb Pass</em> and <em>Elimination</em> — with private rooms for friends, plus an eight-mode solo practice hub for when nobody's online.</p>
+            <p>Built as a pnpm monorepo so the shared game types are the single source of truth between server and client, and deployed on Vercel.</p>
+            <ul class="chips"><li>Next.js</li><li>Socket.IO</li><li>pnpm monorepo</li><li>Vercel</li></ul>
+            <div class="actions">
+              <a class="btn" href="https://type-brawl.vercel.app" target="_blank" rel="noopener">Open live site</a>
+              <a class="btn btn-ghost" href="https://github.com/Kruthin-Raj/TypeBrawl" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-art">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <g class="pf"><path d="M34 70h92v74H34z"/></g>
+              <g class="pl">
+                <path d="M26 70 80 30l54 40"/>
+                <path d="M34 66v78h92V66"/>
+                <path d="M16 144h128"/>
+                <rect x="48" y="84" width="22" height="20" rx="3"/>
+                <rect x="90" y="84" width="22" height="20" rx="3"/>
+                <rect x="48" y="114" width="22" height="20" rx="3"/>
+                <rect x="90" y="114" width="22" height="30" rx="3"/>
+                <path d="M59 84v20M101 84v20M59 114v20"/>
+                <path d="M80 30V18"/><circle cx="80" cy="14" r="4"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-copy">
+            <h3>NestOs<span class="dot">.</span></h3>
+            <p class="tagline">PG &amp; hostel management platform</p>
+            <p>Three roles — Owner, Tenant, Admin — over rooms, beds, bookings, visits and notices, each with genuinely different permissions enforced <em>server-side</em>. Auth is JWT in httpOnly cookies, so no token sits in localStorage waiting to be stolen.</p>
+            <p>"Find a PG near me" is a bounding-box SQL pre-filter followed by Haversine ranking — cheap to index, accurate to sort.</p>
+            <ul class="chips"><li>React 19</li><li>TypeScript</li><li>Express 5</li><li>Prisma 7</li><li>PostgreSQL</li><li>TanStack Query</li></ul>
+            <div class="actions">
+              <a class="btn" href="https://github.com/Kruthin-Raj/NestOs" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── toolkit ───────────── -->
+  <section class="band" id="toolkit">
+    <div class="wrap">
+      <header class="sechead reveal">
+        <span class="eyebrow">03 — Toolkit</span>
+        <h2>What I actually<br><em>reach for</em>.</h2>
+        <p class="sechead-note">Not a list of everything I've opened once. These are the tools behind the work above.</p>
+      </header>
+
+      <dl class="toolkit">
+        <div class="reveal"><dt>Languages</dt><dd>Java · JavaScript · TypeScript · Python · C · SQL</dd></div>
+        <div class="reveal"><dt>Backend</dt><dd>Spring Boot · Node.js · Express · Next.js · REST APIs · Socket.IO · Prisma · Zod</dd></div>
+        <div class="reveal"><dt>Frontend</dt><dd>React · Vite · Tailwind CSS · MapLibre GL · Expo / React Native · Capacitor / PWA</dd></div>
+        <div class="reveal"><dt>Testing</dt><dd>REST Assured · Testcontainers · Vitest · Playwright · Postman · Swagger / OpenAPI</dd></div>
+        <div class="reveal"><dt>Data &amp; security</dt><dd>PostgreSQL · Supabase · MySQL · MongoDB · JWT · Email OTP · scrypt · Aikido</dd></div>
+        <div class="reveal"><dt>Tooling</dt><dd>Docker · Git · GitHub Actions · CodeRabbit · Bitbucket · Jira · Vercel · pnpm</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ───────────── about ───────────── -->
+  <section class="band alt" id="about">
+    <div class="wrap">
+      <header class="sechead reveal">
+        <span class="eyebrow">04 — About</span>
+        <h2>A little<br>about <em>me</em>.</h2>
+      </header>
+
+      <div class="about">
+        <div class="about-prose reveal">
+          <p>I'm in my fourth year of a <strong>B.Tech in Artificial Intelligence &amp; Data Science</strong> at The Apollo University, carrying a <strong>9.02 CGPA</strong> — and spending most of my spare hours on things that aren't on the syllabus.</p>
+          <p>What I enjoy is the unglamorous half of software: the test harness nobody asked for, the sync logic that survives a dead network, the authorization check that lives on the server where it belongs. Features are easy to demo; it's the foundation underneath that decides whether a thing still works in a year.</p>
+          <p>I taught C to my classmates after getting certified in it, which is probably where I learned that if you can't explain a thing simply you don't understand it yet.</p>
+        </div>
+
+        <div class="about-facts">
+          <div class="fact reveal">
+            <h4>Education</h4>
+            <ul>
+              <li><strong>B.Tech, AI &amp; Data Science</strong><span>The Apollo University · 2023–2027 · CGPA 9.02/10</span></li>
+              <li><strong>Intermediate (MPC)</strong><span>Sri Vivekananda Jr College · 2021–2023 · 91.1%</span></li>
+              <li><strong>Secondary</strong><span>Keshava Reddy School · 2020 · CGPA 9.7/10</span></li>
+            </ul>
+          </div>
+          <div class="fact reveal">
+            <h4>Certifications &amp; training</h4>
+            <ul>
+              <li><strong>C Programming</strong><span>Certified — tutored peers</span></li>
+              <li><strong>Google Cloud Computing Foundations</strong><span>Google SkillBoost</span></li>
+              <li><strong>Quantum Fundamentals</strong><span>Amaravati Quantum Valley</span></li>
+              <li><strong>2nd prize, AI Poster Competition</strong><span>The Apollo University</span></li>
+              <li><strong>Virtual internships</strong><span>Web Dev (Apex Planet) · DevOps (Elevate Labs) · Apr 2025</span></li>
+            </ul>
+          </div>
+          <div class="fact reveal">
+            <h4>Languages</h4>
+            <ul><li><strong>English · Telugu · Hindi · Tamil</strong><span>Chittoor, Andhra Pradesh, India</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── contact ───────────── -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-inner reveal">
+        <span class="eyebrow">05 — Say hello</span>
+        <h2>Got something<br>worth <em>building</em>?</h2>
+        <p>I'm open to software engineering internships and new-grad roles, and I'm always happy to talk about testing, backends, or why your API needs a <code>BaseApiTest</code>.</p>
+        <a class="btn btn-lg" href="mailto:kruthin123@gmail.com?subject=Let%27s%20work%20together&amp;body=Hi%20Kruthin%2C%0A%0A">Email me</a>
+        <ul class="contact-links">
+          <li><a href="mailto:kruthin123@gmail.com">kruthin123@gmail.com</a></li>
+          <li><a href="tel:+918686236409">+91 86862 36409</a></li>
+          <li><a href="https://github.com/Kruthin-Raj" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/kruthin-raj" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© <span id="yr">2026</span> Kundanam Kruthin Raj</p>
+    <p>Hand-built with HTML, CSS and a little JavaScript.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
