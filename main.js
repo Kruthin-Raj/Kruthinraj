@@ -122,14 +122,58 @@
   var chatSend = document.getElementById('chat-send');
 
   if (chatFab && chatPanel && chatForm && chatInput && chatMessages) {
+    var COOLDOWN_KEY = 'kruthin_chat_cooldown_until';
+    var defaultPlaceholder = chatInput.getAttribute('placeholder') || '';
     var history = [];
     var busy = false;
+    var cooldownTimer = null;
+
+    function formatTimer(seconds) {
+      var mins = Math.floor(seconds / 60);
+      var secs = seconds % 60;
+      return mins + ':' + (secs < 10 ? '0' : '') + secs;
+    }
+
+    function syncCooldown() {
+      var until = Number(sessionStorage.getItem(COOLDOWN_KEY) || 0);
+      var remaining = Math.ceil((until - Date.now()) / 1000);
+      if (remaining > 0) {
+        chatInput.disabled = true;
+        chatSend.disabled = true;
+        chatSend.textContent = formatTimer(remaining);
+        chatInput.placeholder = 'Cooldown active (' + formatTimer(remaining) + ')...';
+        return true;
+      }
+      sessionStorage.removeItem(COOLDOWN_KEY);
+      if (cooldownTimer) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+      }
+      chatInput.disabled = false;
+      chatSend.disabled = busy;
+      chatSend.textContent = 'Send';
+      chatInput.placeholder = defaultPlaceholder;
+      return false;
+    }
+
+    function startCooldown(seconds) {
+      var until = Date.now() + seconds * 1000;
+      sessionStorage.setItem(COOLDOWN_KEY, String(until));
+      syncCooldown();
+      if (!cooldownTimer) {
+        cooldownTimer = setInterval(syncCooldown, 1000);
+      }
+    }
+
+    if (syncCooldown()) {
+      cooldownTimer = setInterval(syncCooldown, 1000);
+    }
 
     function setChatOpen(open) {
       chatPanel.hidden = !open;
       chatFab.setAttribute('aria-expanded', String(open));
       if (open) {
-        chatInput.focus();
+        if (!chatInput.disabled) chatInput.focus();
         chatMessages.scrollTop = chatMessages.scrollHeight;
       }
     }
@@ -191,7 +235,7 @@
 
     async function sendQuestion(rawText) {
       var text = rawText.trim();
-      if (!text || busy) return;
+      if (!text || busy || syncCooldown()) return;
 
       if (window.location.protocol === 'file:') {
         addMessage('user', text);
@@ -212,7 +256,7 @@
         var res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: history.slice(-10) })
+          body: JSON.stringify({ messages: history.slice(-8) })
         });
         var data = await res.json().catch(function () { return {}; });
         typingEl.remove();
@@ -220,8 +264,15 @@
         if (!res.ok || !data.reply) {
           history.pop();
           addMessage('bot', data.error || 'Sorry, something went wrong. Please try again.', 'error');
+          if (data.cooldownSeconds && data.cooldownSeconds > 0) {
+            startCooldown(data.cooldownSeconds);
+          }
         } else {
-          history.push({ role: 'model', text: data.reply });
+          if (data.offTopic) {
+            history.pop();
+          } else {
+            history.push({ role: 'model', text: data.reply });
+          }
           addMessage('bot', data.reply);
         }
       } catch (err) {
@@ -230,8 +281,10 @@
         addMessage('bot', 'Network error reaching `/api/chat`. Please try again.', 'error');
       } finally {
         busy = false;
-        chatSend.disabled = false;
-        chatInput.focus();
+        if (!syncCooldown()) {
+          chatSend.disabled = false;
+          chatInput.focus();
+        }
       }
     }
 
