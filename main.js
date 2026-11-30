@@ -123,9 +123,11 @@
 
   if (chatFab && chatPanel && chatForm && chatInput && chatMessages) {
     var COOLDOWN_KEY = 'kruthin_chat_cooldown_until';
+    var SEND_GAP_MS = 2000;
     var defaultPlaceholder = chatInput.getAttribute('placeholder') || '';
     var history = [];
     var busy = false;
+    var lastSentAt = 0;
     var cooldownTimer = null;
 
     function formatTimer(seconds) {
@@ -236,6 +238,8 @@
     async function sendQuestion(rawText) {
       var text = rawText.trim();
       if (!text || busy || syncCooldown()) return;
+      if (Date.now() - lastSentAt < SEND_GAP_MS) return;
+      lastSentAt = Date.now();
 
       if (window.location.protocol === 'file:') {
         addMessage('user', text);

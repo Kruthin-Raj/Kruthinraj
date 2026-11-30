@@ -8,7 +8,9 @@ const DEFAULT_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5
 const MAX_MESSAGE_CHARS = 600;
 const MAX_HISTORY_TURNS = 8;
 const BURST_WINDOW_MS = 60_000;
-const BURST_MAX_REQUESTS = 20;
+const BURST_MAX_REQUESTS = 10;
+const REPLY_CACHE_TTL_MS = 10 * 60_000;
+const REPLY_CACHE_MAX = 100;
 
 // Off-topic / spam guard: > 4 unrelated requests in 10 min triggers a 2-min cooldown.
 const OFF_TOPIC_LIMIT = 4;
@@ -19,7 +21,7 @@ const GREETING_RE =
   /^(hi+|hello+|hey+|yo+|hola|namaste|sup|good\s+(morning|afternoon|evening))[\s!?.]*$/i;
 
 const PORTFOLIO_KEYWORD_RE =
-  /\b(kruthin|raj|kundanam|you|your|yours|he|his|him|portfolio|resume|cv|bio|about|project|projects|skillbridge|easydel|typebrawl|nestos|parkingbase|baseapitest|apollo|chittoor|andhra|intern|internship|work|experience|job|role|roles|hire|hiring|available|availability|education|degree|b\.?tech|cgpa|college|school|tech|stack|skill|skills|toolkit|language|languages|certif|award|prize|email|mail|contact|phone|number|github|linkedin|spring|boot|rest\s*assured|testcontainers|gradle|react|node|express|next\.?js|prisma|postgres|postgresql|supabase|mysql|mongodb|docker|aikido|jira|vitest|playwright|socket\.?io|capacitor|expo|watermelon|osrm|maplibre|java|javascript|typescript|python|sql|jwt|upi|qa|testing|test|backend|frontend|full[\s-]?stack)\b/i;
+  /\b(kruthin|raj|kundanam|you|your|yours|he|his|him|portfolio|resume|cv|bio|about|project|projects|skillbridge|easydel|typebrawl|nestos|parkingbase|baseapitest|apollo|chittoor|andhra|intern|internship|work|experience|job|role|roles|hire|hiring|available|availability|education|degree|b\.?tech|cgpa|college|school|tech|stack|skill|skills|toolkit|language|languages|certif|award|prize|email|mail|contact|phone|number|github|linkedin|leetcode|hobby|hobbies|interest|interests|free\s*time|gaming|games|sports|personality|outside|spring|boot|rest\s*assured|testcontainers|gradle|react|node|express|next\.?js|prisma|postgres|postgresql|supabase|mysql|mongodb|docker|aikido|jira|vitest|playwright|socket\.?io|capacitor|expo|watermelon|osrm|maplibre|java|javascript|typescript|python|sql|jwt|upi|qa|testing|test|backend|frontend|full[\s-]?stack)\b/i;
 
 const OBVIOUS_OFF_TOPIC_RE =
   /^(what(?:'s| is)\s+(?:a|an|the)\b|who\s+(?:is|was)\s+(?:the\s+)?(?:president|prime\s+minister|ceo|founder)\b|define\b|explain\b|write\s+(?:a|an|me)\b|generate\b|solve\b|calculate\b|translate\b|tell\s+me\s+a\s+joke\b|how\s+(?:do|to|does|did|can)\b)/i;
@@ -30,6 +32,7 @@ const OFF_TOPIC_TOPIC_RE =
 // Best-effort per-instance state across warm Fluid Compute invocations.
 const burstBuckets = new Map();
 const offTopicState = new Map();
+const replyCache = new Map();
 let cachedProfile = null;
 
 async function loadProfile() {
@@ -68,11 +71,41 @@ function checkBurstLimit(ip) {
   if (!entry || now > entry.resetAt) {
     burstBuckets.set(ip, { count: 1, resetAt: now + BURST_WINDOW_MS });
     cleanupExpired(burstBuckets, (v) => v.resetAt, now);
-    return true;
+    return 0;
   }
-  if (entry.count >= BURST_MAX_REQUESTS) return false;
+  if (entry.count >= BURST_MAX_REQUESTS) {
+    return Math.max(1, Math.ceil((entry.resetAt - now) / 1000));
+  }
   entry.count += 1;
-  return true;
+  return 0;
+}
+
+function normalizeQuestion(text) {
+  return text.toLowerCase().replace(/\s+/g, ' ').replace(/[?!.]+$/, '').trim();
+}
+
+function getCachedReply(text) {
+  const key = normalizeQuestion(text);
+  const entry = replyCache.get(key);
+  if (!entry) return null;
+  if (Date.now() > entry.expiresAt) {
+    replyCache.delete(key);
+    return null;
+  }
+  return entry;
+}
+
+function setCachedReply(text, reply, offTopic) {
+  const now = Date.now();
+  const key = normalizeQuestion(text);
+  if (replyCache.size >= REPLY_CACHE_MAX) {
+    cleanupExpired(replyCache, (v) => v.expiresAt, now);
+    if (replyCache.size >= REPLY_CACHE_MAX) {
+      const oldestKey = replyCache.keys().next().value;
+      if (oldestKey !== undefined) replyCache.delete(oldestKey);
+    }
+  }
+  replyCache.set(key, { reply, offTopic, expiresAt: now + REPLY_CACHE_TTL_MS });
 }
 
 function getCooldownRemainingSeconds(ip) {
@@ -235,8 +268,16 @@ export async function POST(request) {
     return cooldownResponse(activeCooldown);
   }
 
-  if (!checkBurstLimit(ip)) {
-    return json({ error: 'Too many messages right now. Please wait a minute and try again.' }, 429);
+  const burstRetryAfter = checkBurstLimit(ip);
+  if (burstRetryAfter > 0) {
+    return json(
+      {
+        error: `Too many messages right now. Please wait ${burstRetryAfter}s and try again.`,
+        cooldownSeconds: burstRetryAfter,
+      },
+      429,
+      { 'Retry-After': String(burstRetryAfter) }
+    );
   }
 
   let payload;
@@ -258,6 +299,17 @@ export async function POST(request) {
       return offTopicReplyResponse(ip, preCheck.reply);
     }
     return json({ reply: preCheck.reply });
+  }
+
+  const isStandalone = contents.length === 1;
+  if (isStandalone) {
+    const cached = getCachedReply(latestUserText);
+    if (cached) {
+      if (cached.offTopic) {
+        return offTopicReplyResponse(ip, cached.reply, { cached: true });
+      }
+      return json({ reply: cached.reply, cached: true });
+    }
   }
 
   let profileText;
@@ -304,9 +356,11 @@ export async function POST(request) {
           const clean =
             reply.replace(/^\[OFF_TOPIC\]\s*/i, '').trim() ||
             'I only answer questions about Kruthin Raj—his projects, skills, experience, or contact info.';
+          if (isStandalone) setCachedReply(latestUserText, clean, true);
           return offTopicReplyResponse(ip, clean, { model });
         }
 
+        if (isStandalone) setCachedReply(latestUserText, reply, false);
         return json({ reply, model });
       }
 
