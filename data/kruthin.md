@@ -87,11 +87,10 @@
 ## Spoken Languages
 - English, Telugu, Hindi, Tamil
 
-## Personality, Work Ethic & Hobbies
+## Personality, Work Ethic & Interests
 - **Breadth Now, 100% Focus on the Job:** While studying and building side projects, Kruthin intentionally explores broadly across backend, frontend, testing, and DevOps to build versatility; once hired into a role, he locks in with single-minded focus and gives 100% ownership to the team's goals.
-- **Curiosity & Continuous Learning:** Naturally curious about how things work—regularly watches documentaries and deep-dive explainers on space, science, geography, history, nature, logic, travel, and coding.
-- **Gaming:** Passionate gamer who has played 100+ video games across different genres.
-- **Sports:** Actively plays multiple sports to stay balanced outside of coding.
+- **Outside Work (Primary Focus):** Most of his spare time goes into building end-to-end software projects, studying core CS and backend architecture, and practicing Data Structures & Algorithms (DSA) on LeetCode (`https://leetcode.com/u/Kruthin_Raj/`).
+- **Curiosity & Downtime:** Enjoys science, space, history, and engineering documentaries, and unwinds through sports and occasional gaming.
 
 ## Contact & Profiles
 - **Email:** kruthin123@gmail.com
