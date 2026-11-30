@@ -10,10 +10,10 @@ const MAX_HISTORY_TURNS = 8;
 const BURST_WINDOW_MS = 60_000;
 const BURST_MAX_REQUESTS = 20;
 
-// Off-topic / spam guard: > 4 unrelated requests in 10 min triggers a 5-min cooldown.
+// Off-topic / spam guard: > 4 unrelated requests in 10 min triggers a 2-min cooldown.
 const OFF_TOPIC_LIMIT = 4;
 const OFF_TOPIC_WINDOW_MS = 10 * 60_000;
-const COOLDOWN_MS = 5 * 60_000;
+const COOLDOWN_MS = 2 * 60_000;
 
 const GREETING_RE =
   /^(hi+|hello+|hey+|yo+|hola|namaste|sup|good\s+(morning|afternoon|evening))[\s!?.]*$/i;
@@ -122,6 +122,17 @@ function cooldownResponse(seconds) {
     429,
     { 'Retry-After': String(seconds) }
   );
+}
+
+function offTopicReplyResponse(ip, baseReply, extra = {}) {
+  const status = recordOffTopic(ip);
+  if (status.triggered) return cooldownResponse(status.cooldownSeconds);
+  const mins = Math.round(COOLDOWN_MS / 60_000);
+  const reply =
+    status.remainingWarnings === 1
+      ? `${baseReply} (One more unrelated message will start a ${mins}-minute cooldown.)`
+      : baseReply;
+  return json({ reply, offTopic: true, ...extra });
 }
 
 function preCheckMessage(text) {
@@ -244,13 +255,7 @@ export async function POST(request) {
   const preCheck = preCheckMessage(latestUserText);
   if (preCheck) {
     if (preCheck.kind === 'off_topic') {
-      const status = recordOffTopic(ip);
-      if (status.triggered) return cooldownResponse(status.cooldownSeconds);
-      const reply =
-        status.remainingWarnings === 1
-          ? `${preCheck.reply} (One more unrelated message will start a 5-minute cooldown.)`
-          : preCheck.reply;
-      return json({ reply, offTopic: true });
+      return offTopicReplyResponse(ip, preCheck.reply);
     }
     return json({ reply: preCheck.reply });
   }
@@ -296,14 +301,10 @@ export async function POST(request) {
 
         const isOffTopic = /^\[OFF_TOPIC\]\s*/i.test(reply);
         if (isOffTopic) {
-          reply = reply.replace(/^\[OFF_TOPIC\]\s*/i, '').trim() ||
+          const clean =
+            reply.replace(/^\[OFF_TOPIC\]\s*/i, '').trim() ||
             'I only answer questions about Kruthin Raj—his projects, skills, experience, or contact info.';
-          const status = recordOffTopic(ip);
-          if (status.triggered) return cooldownResponse(status.cooldownSeconds);
-          if (status.remainingWarnings === 1) {
-            reply = `${reply} (One more unrelated message will start a 5-minute cooldown.)`;
-          }
-          return json({ reply, model, offTopic: true });
+          return offTopicReplyResponse(ip, clean, { model });
         }
 
         return json({ reply, model });
