@@ -111,4 +111,161 @@
     fadePortrait();
   }
 
+  /* ── portfolio chatbot ──────────────────────────────── */
+  var chatFab = document.getElementById('chat-fab');
+  var chatPanel = document.getElementById('chat-panel');
+  var chatClose = document.getElementById('chat-close');
+  var chatMessages = document.getElementById('chat-messages');
+  var chatPrompts = document.getElementById('chat-prompts');
+  var chatForm = document.getElementById('chat-form');
+  var chatInput = document.getElementById('chat-input');
+  var chatSend = document.getElementById('chat-send');
+
+  if (chatFab && chatPanel && chatForm && chatInput && chatMessages) {
+    var history = [];
+    var busy = false;
+
+    function setChatOpen(open) {
+      chatPanel.hidden = !open;
+      chatFab.setAttribute('aria-expanded', String(open));
+      if (open) {
+        chatInput.focus();
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+    }
+
+    function appendInline(el, text) {
+      var tokenRe = /(\*\*[^*]+\*\*|`[^`]+`|https?:\/\/[^\s)]+|mailto:[^\s)]+)/g;
+      var lastIndex = 0;
+      var match;
+      while ((match = tokenRe.exec(text)) !== null) {
+        if (match.index > lastIndex) {
+          el.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        }
+        var token = match[0];
+        if (token.startsWith('**') && token.endsWith('**')) {
+          var strong = document.createElement('strong');
+          strong.textContent = token.slice(2, -2);
+          el.appendChild(strong);
+        } else if (token.startsWith('`') && token.endsWith('`')) {
+          var code = document.createElement('code');
+          code.textContent = token.slice(1, -1);
+          el.appendChild(code);
+        } else {
+          var cleanUrl = token.replace(/[.,;!?]+$/, '');
+          var trailing = token.slice(cleanUrl.length);
+          var link = document.createElement('a');
+          link.href = cleanUrl;
+          if (cleanUrl.startsWith('http')) {
+            link.target = '_blank';
+            link.rel = 'noopener';
+          }
+          link.textContent = cleanUrl;
+          el.appendChild(link);
+          if (trailing) el.appendChild(document.createTextNode(trailing));
+        }
+        lastIndex = tokenRe.lastIndex;
+      }
+      if (lastIndex < text.length) {
+        el.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+    }
+
+    function addMessage(role, text, extraClass) {
+      var box = document.createElement('div');
+      box.className = 'chat-msg ' + (role === 'user' ? 'user' : 'bot') + (extraClass ? ' ' + extraClass : '');
+      var lines = String(text).split(/\n{2,}/);
+      lines.forEach(function (para) {
+        var p = document.createElement('p');
+        var subLines = para.split('\n');
+        subLines.forEach(function (line, idx) {
+          if (idx > 0) p.appendChild(document.createElement('br'));
+          appendInline(p, line);
+        });
+        box.appendChild(p);
+      });
+      chatMessages.appendChild(box);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return box;
+    }
+
+    async function sendQuestion(rawText) {
+      var text = rawText.trim();
+      if (!text || busy) return;
+
+      if (window.location.protocol === 'file:') {
+        addMessage('user', text);
+        addMessage('bot', 'The chatbot API runs on Vercel (`/api/chat`). Open your live Vercel URL or run `npx vercel dev` locally to test live responses.', 'error');
+        return;
+      }
+
+      if (chatPrompts) chatPrompts.hidden = true;
+      addMessage('user', text);
+      history.push({ role: 'user', text: text });
+      chatInput.value = '';
+      busy = true;
+      chatSend.disabled = true;
+
+      var typingEl = addMessage('bot', 'Thinking...', 'typing');
+
+      try {
+        var res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: history.slice(-10) })
+        });
+        var data = await res.json().catch(function () { return {}; });
+        typingEl.remove();
+
+        if (!res.ok || !data.reply) {
+          history.pop();
+          addMessage('bot', data.error || 'Sorry, something went wrong. Please try again.', 'error');
+        } else {
+          history.push({ role: 'model', text: data.reply });
+          addMessage('bot', data.reply);
+        }
+      } catch (err) {
+        typingEl.remove();
+        history.pop();
+        addMessage('bot', 'Network error reaching `/api/chat`. Please try again.', 'error');
+      } finally {
+        busy = false;
+        chatSend.disabled = false;
+        chatInput.focus();
+      }
+    }
+
+    chatFab.addEventListener('click', function () {
+      setChatOpen(chatPanel.hidden);
+    });
+
+    if (chatClose) {
+      chatClose.addEventListener('click', function () {
+        setChatOpen(false);
+        chatFab.focus();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !chatPanel.hidden) {
+        setChatOpen(false);
+        chatFab.focus();
+      }
+    });
+
+    chatForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      sendQuestion(chatInput.value);
+    });
+
+    if (chatPrompts) {
+      chatPrompts.addEventListener('click', function (e) {
+        var chip = e.target.closest('.chat-chip');
+        if (chip && chip.dataset.q) {
+          sendQuestion(chip.dataset.q);
+        }
+      });
+    }
+  }
+
 })();

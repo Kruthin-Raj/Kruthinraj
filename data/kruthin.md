@@ -1,0 +1,94 @@
+# Kruthin Raj — Portfolio Knowledge Base
+
+> Edit this file anytime to update what your portfolio chatbot knows.
+> Commit and push to `main` to update the live Vercel site.
+
+## Overview
+- **Full Name:** Kundanam Kruthin Raj (goes by Kruthin Raj)
+- **Role / Title:** Software Engineer
+- **Location:** Chittoor, Andhra Pradesh, India
+- **Status:** Open to software engineering internships and new-grad roles
+- **Focus & Philosophy:** Enjoys the foundational side of software engineering—automated test harnesses, offline-first sync logic that survives dead networks, and server-side authorization checks. Believes features are easy to demo, while the foundation underneath decides whether software still works in a year.
+
+## Current Experience
+### Software Engineering Intern — ParkingBase (Jun 2026 – Present)
+- **Company:** ParkingBase, a multi-tenant parking SaaS platform handling live payment data.
+- **Tech Stack:** Spring Boot, REST Assured, Testcontainers, Gradle, React, Node.js, Aikido, Jira (Agile).
+- **What Kruthin built:**
+  - Became the first contributor to introduce automated API testing to the Spring Boot backend (previously every endpoint was verified manually).
+  - Designed the reusable test foundation: a shared `BaseApiTest`, BDD-style specs readable like tickets, Testcontainers for real database isolation, JWT-authenticated test coverage, and Gradle tagging so CI runs the right slice on every pull request.
+  - Closes security findings flagged by Aikido across both the Spring Boot and Node.js / React services—fixing authorization gaps, unbound query parameters, and error handling that quietly swallowed failures.
+  - Works in an Agile, Jira-driven team shipping reviewed increments.
+
+## Projects (all designed, built, tested, and deployed end to end)
+
+### 1. SkillBridge
+- **Tagline:** Campus freelancing & skill-exchange marketplace
+- **Live Site:** https://skill-bridge-khaki-kappa.vercel.app
+- **Source Code:** https://github.com/Kruthin-Raj/SkillBridge
+- **Tech Stack:** React 18, Vite, Express, Zod, Supabase, JWT, Capacitor, GitHub Actions
+- **Highlights:**
+  - Verified-campus marketplace with three modes: paid tasks with anonymous bidding, direct skill exchange, and team finding.
+  - Typo-tolerant search powered by a Damerau-Levenshtein engine (e.g., searching `"pyhton"` still finds Python).
+  - Four platforms out of one codebase: Web app, installable PWA, native Android APK via Capacitor, and a portable Windows desktop launcher—built by two GitHub Actions pipelines with CodeRabbit reviewing every PR.
+  - Includes UPI settlement, SSE live alerts, and an admin panel.
+
+### 2. EasyDel
+- **Tagline:** Delivery route management for recurring beats
+- **Live Site:** https://easy-del-web.vercel.app/
+- **Source Code:** https://github.com/Kruthin-Raj/EasyDel
+- **Tech Stack:** Next.js 16, TypeScript, Expo, Prisma, PostgreSQL, MapLibre GL, OSRM, WatermelonDB
+- **Highlights:**
+  - Built for delivery riders who run the same recurring beat every week rather than one-off trips: a rider can record a round once by driving it, then replay the optimized version on later days.
+  - Whole beats can be shared via an 8-character code.
+  - Route optimization uses nearest-neighbor construction refined by 2-opt improvement over real OSRM road distances, behind a swappable `RoutingProvider` interface.
+  - Offline-first Expo Android client built on WatermelonDB SQLite with idempotent sync so it works without signal.
+  - Backed by 144 Vitest tests and CI E2E scripts.
+
+### 3. TypeBrawl
+- **Tagline:** Real-time multiplayer typing game
+- **Live Site:** https://type-brawl.vercel.app
+- **Source Code:** https://github.com/Kruthin-Raj/TypeBrawl
+- **Tech Stack:** Next.js, Socket.IO, pnpm monorepo, Vercel
+- **Highlights:**
+  - Socket.IO game server keeping live typing battles in sync across players.
+  - Game modes: Word Blitz, turn-based Bomb Pass, Elimination, private rooms for friends, plus an 8-mode solo practice hub.
+  - Built as a pnpm monorepo so shared game types act as the single source of truth between server and client, deployed on Vercel.
+
+### 4. NestOs
+- **Tagline:** PG & hostel management platform
+- **Source Code:** https://github.com/Kruthin-Raj/NestOs
+- **Tech Stack:** React 19, TypeScript, Express 5, Prisma 7, PostgreSQL, TanStack Query
+- **Highlights:**
+  - Three roles—Owner, Tenant, Admin—managing rooms, beds, bookings, visits, and notices, with permissions enforced server-side.
+  - Authentication uses JWT stored in `httpOnly` cookies rather than `localStorage`.
+  - "Find a PG near me" uses a bounding-box SQL pre-filter followed by Haversine ranking.
+
+## Technical Toolkit
+- **Languages:** Java, JavaScript, TypeScript, Python, C, SQL
+- **Backend:** Spring Boot, Node.js, Express, Next.js, REST APIs, Socket.IO, Prisma, Zod
+- **Frontend:** React, Vite, Tailwind CSS, MapLibre GL, Expo / React Native, Capacitor / PWA
+- **Testing:** REST Assured, Testcontainers, Vitest, Playwright, Postman, Swagger / OpenAPI
+- **Data & Security:** PostgreSQL, Supabase, MySQL, MongoDB, JWT, Email OTP, scrypt, Aikido
+- **Tooling:** Docker, Git, GitHub Actions, CodeRabbit, Bitbucket, Jira, Vercel, pnpm
+
+## Education
+- **B.Tech in Artificial Intelligence & Data Science** — The Apollo University (2023–2027) · CGPA: 9.02 / 10 (currently in 4th year)
+- **Intermediate (MPC)** — Sri Vivekananda Jr College (2021–2023) · 91.1%
+- **Secondary** — Keshava Reddy School (2020) · CGPA: 9.7 / 10
+
+## Certifications, Awards & Training
+- **C Programming:** Certified — tutored classmates after getting certified
+- **Google Cloud Computing Foundations:** Google SkillBoost
+- **Quantum Fundamentals:** Amaravati Quantum Valley
+- **2nd Prize, AI Poster Competition:** The Apollo University
+- **Virtual Internships (Apr 2025):** Web Development (Apex Planet) & DevOps (Elevate Labs)
+
+## Spoken Languages
+- English, Telugu, Hindi, Tamil
+
+## Contact
+- **Email:** kruthin123@gmail.com
+- **Phone:** +91 86862 36409
+- **GitHub:** https://github.com/Kruthin-Raj
+- **LinkedIn:** https://linkedin.com/in/kruthin-raj
