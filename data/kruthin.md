@@ -4,6 +4,8 @@
 
 ## Overview
 - **Full Name:** Kundanam Kruthin Raj (goes by Kruthin Raj)
+- **Gender:** Male
+- **Date Of Birth:** 4-Aug-2006
 - **Role / Title:** Software Engineer
 - **Location:** Chittoor, Andhra Pradesh, India
 - **Status:** Final-year B.Tech student, graduating **April 2027**. Open to software engineering internships and new-grad roles.
