@@ -43,7 +43,9 @@ let cachedFallback = null;
 
 async function loadProfile() {
   if (cachedProfile !== null) return cachedProfile;
-  cachedProfile = await readFile(DATA_PATH, 'utf8');
+  const raw = await readFile(DATA_PATH, 'utf8');
+  // The knowledge base ships in every system instruction, so HTML comments in it stay unbilled.
+  cachedProfile = raw.replace(/<!--[\s\S]*?-->/g, '').replace(/\n{3,}/g, '\n\n').trim();
   return cachedProfile;
 }
 

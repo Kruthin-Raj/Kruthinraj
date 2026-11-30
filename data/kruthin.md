@@ -1,13 +1,14 @@
-# Kruthin Raj — Portfolio Knowledge Base
+<!-- Edit to change what the chatbot knows, then push to main. HTML comments are stripped before the model sees this; everything else is billed on every request. -->
 
-> Edit this file anytime to update what your portfolio chatbot knows.
-> Commit and push to `main` to update the live Vercel site.
+# Kruthin Raj — Portfolio Knowledge Base
 
 ## Overview
 - **Full Name:** Kundanam Kruthin Raj (goes by Kruthin Raj)
 - **Role / Title:** Software Engineer
 - **Location:** Chittoor, Andhra Pradesh, India
-- **Status:** Open to software engineering internships and new-grad roles
+- **Status:** Final-year B.Tech student, graduating **April 2027**. Open to software engineering internships and new-grad roles.
+- **Availability:** Free to work **now** and after graduating. Currently in the 8th and final semester, which runs to April 2027, and available to work during it as well as after. **Willing to relocate.**
+- **Resume (PDF):** https://drive.google.com/file/d/1BodoieYBG-Vi65Q1fEe_D2hQGiprc717/view
 - **Focus & Philosophy:** Enjoys the foundational side of software engineering—automated test harnesses, offline-first sync logic that survives dead networks, and server-side authorization checks. Believes features are easy to demo, while the foundation underneath decides whether software still works in a year.
 
 ## Current Experience
@@ -73,7 +74,7 @@
 - **Tooling:** Docker, Git, GitHub Actions, CodeRabbit, Bitbucket, Jira, Vercel, pnpm
 
 ## Education
-- **B.Tech in Artificial Intelligence & Data Science** — The Apollo University (2023–2027) · CGPA: 9.02 / 10 (currently in 4th year)
+- **B.Tech in Artificial Intelligence & Data Science** — The Apollo University (2023–2027) · CGPA: 9.02 / 10. Currently in the 8th and final semester; graduates April 2027.
 - **Intermediate (MPC)** — Sri Vivekananda Jr College (2021–2023) · 91.1%
 - **Secondary** — Keshava Reddy School (2020) · CGPA: 9.7 / 10
 
@@ -95,6 +96,7 @@
 ## Contact & Profiles
 - **Email:** kruthin123@gmail.com
 - **Phone:** +91 86862 36409
+- **Resume (PDF):** https://drive.google.com/file/d/1BodoieYBG-Vi65Q1fEe_D2hQGiprc717/view
 - **GitHub:** https://github.com/Kruthin-Raj
 - **LinkedIn:** https://linkedin.com/in/kruthin-raj
 - **LeetCode:** https://leetcode.com/u/Kruthin_Raj/

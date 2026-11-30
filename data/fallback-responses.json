@@ -1,19 +1,19 @@
 {
-  "defaultReply": "Kruthin Raj is a Software Engineering Intern at ParkingBase and a 4th-year B.Tech (AI & Data Science) student at The Apollo University (9.02 CGPA), open to internships and new-grad roles. Ask about his ParkingBase work, projects (SkillBridge, EasyDel, TypeBrawl, NestOs), tech stack, LeetCode, or contact info (kruthin123@gmail.com).",
+  "defaultReply": "Kruthin Raj is a Software Engineering Intern at ParkingBase and a final-semester B.Tech (AI & Data Science) student at The Apollo University (9.02 CGPA), graduating April 2027 and open to internships and new-grad roles. Ask about his ParkingBase work, projects (SkillBridge, EasyDel, TypeBrawl, NestOs), tech stack, LeetCode, resume, or contact info (kruthin123@gmail.com).",
   "entries": [
     {
       "id": "overview-who",
       "priority": 2,
       "phrases": ["who is kruthin", "about kruthin", "about you", "tell me about yourself", "introduce yourself", "who are you", "your profile", "his profile"],
       "keywords": ["who", "about", "bio", "overview", "yourself", "himself", "portfolio", "background", "philosophy", "summary", "profile"],
-      "reply": "Kundanam Kruthin Raj is a software engineer from Chittoor, Andhra Pradesh, currently interning at ParkingBase and in his 4th year of B.Tech (AI & Data Science) at The Apollo University (9.02 CGPA). He focuses on solid engineering foundations—automated API test harnesses, offline-first sync, and server-side security."
+      "reply": "Kundanam Kruthin Raj is a software engineer from Chittoor, Andhra Pradesh, currently interning at ParkingBase and in the final semester of a B.Tech (AI & Data Science) at The Apollo University (9.02 CGPA). He focuses on solid engineering foundations—automated API test harnesses, offline-first sync, and server-side security."
     },
     {
       "id": "availability-hire",
       "priority": 3,
-      "phrases": ["open to work", "open to roles", "hire you", "hire him", "why hire", "looking for", "new grad", "job search", "available for"],
-      "keywords": ["hire", "hiring", "recruit", "recruiter", "available", "availability", "status", "opportunity", "opportunities", "fulltime", "role", "roles", "job", "jobs", "graduate", "grad"],
-      "reply": "Kruthin is open to software engineering internships and new-grad roles. While exploring broadly across backend, frontend, testing, and DevOps during college, he commits with 100% single-minded focus once hired into a team. Reach him at kruthin123@gmail.com."
+      "phrases": ["open to work", "open to roles", "hire you", "hire him", "why hire", "looking for", "new grad", "job search", "available for", "when can he start", "when can he join", "willing to relocate", "can he relocate", "notice period", "when does he graduate", "graduation date", "start date"],
+      "keywords": ["hire", "hiring", "recruit", "recruiter", "available", "availability", "status", "opportunity", "opportunities", "fulltime", "role", "roles", "job", "jobs", "graduate", "grad", "relocate", "relocation", "start", "join", "joining", "notice", "when", "graduating", "2027"],
+      "reply": "Kruthin is open to software engineering internships and new-grad roles. He graduates in April 2027 and is free to work now — during his final (8th) semester, which runs to April 2027 — and after graduating. He is willing to relocate. Reach him at kruthin123@gmail.com."
     },
     {
       "id": "work-ethic",
@@ -181,7 +181,7 @@
       "priority": 4,
       "phrases": ["apollo university", "btech", "b.tech", "cgpa", "graduation", "college", "degree"],
       "keywords": ["education", "college", "university", "apollo", "btech", "degree", "cgpa", "gpa", "2027", "study", "studying", "ai", "data"],
-      "reply": "Kruthin is in his 4th year of a B.Tech in Artificial Intelligence & Data Science at The Apollo University (2023–2027) with a 9.02 / 10 CGPA."
+      "reply": "Kruthin is in the 8th and final semester of a B.Tech in Artificial Intelligence & Data Science at The Apollo University (2023–2027) with a 9.02 / 10 CGPA, graduating April 2027."
     },
     {
       "id": "education-school",
@@ -230,7 +230,14 @@
       "priority": 4,
       "phrases": ["how to contact", "reach out", "reach him", "email address", "phone number", "social links", "github link", "linkedin link", "his github", "his linkedin", "his email"],
       "keywords": ["contact", "email", "mail", "phone", "call", "number", "github", "linkedin", "reach", "connect", "links", "resume", "cv"],
-      "reply": "You can reach Kruthin at kruthin123@gmail.com or +91 86862 36409. Links: GitHub (https://github.com/Kruthin-Raj), LinkedIn (https://linkedin.com/in/kruthin-raj), and LeetCode (https://leetcode.com/u/Kruthin_Raj/)."
+      "reply": "You can reach Kruthin at kruthin123@gmail.com or +91 86862 36409. Resume: https://drive.google.com/file/d/1BodoieYBG-Vi65Q1fEe_D2hQGiprc717/view. Links: GitHub (https://github.com/Kruthin-Raj), LinkedIn (https://linkedin.com/in/kruthin-raj), and LeetCode (https://leetcode.com/u/Kruthin_Raj/)."
+    },
+    {
+      "id": "resume-link",
+      "priority": 4,
+      "phrases": ["his resume", "your resume", "send resume", "share resume", "download resume", "resume link", "cv link", "see his cv", "pdf resume", "copy of his resume"],
+      "keywords": ["resume", "cv", "pdf", "download", "curriculum", "vitae"],
+      "reply": "Kruthin's one-page resume is here: https://drive.google.com/file/d/1BodoieYBG-Vi65Q1fEe_D2hQGiprc717/view"
     }
   ]
 }
