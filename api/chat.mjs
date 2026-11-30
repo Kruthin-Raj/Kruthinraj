@@ -2,8 +2,10 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const DATA_PATH = path.join(process.cwd(), 'data', 'kruthin.md');
+const FALLBACK_PATH = path.join(process.cwd(), 'data', 'fallback-responses.json');
 const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const DEFAULT_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'];
+const GEMINI_TIMEOUT_MS = 12_000;
 
 const MAX_MESSAGE_CHARS = 600;
 const MAX_HISTORY_TURNS = 8;
@@ -29,16 +31,27 @@ const OBVIOUS_OFF_TOPIC_RE =
 const OFF_TOPIC_TOPIC_RE =
   /\b(weather|forecast|recipe|cook|movie|cricket|football|score|stock|bitcoin|crypto|capital\s+of|homework|poem|essay|story|lyrics|song|tree|binary\s+tree|photosynthesis)\b/i;
 
+const OFF_TOPIC_DEFAULT =
+  'I only answer questions about Kruthin Raj—his projects, ParkingBase internship, skills, education, or contact info.';
+
 // Best-effort per-instance state across warm Fluid Compute invocations.
 const burstBuckets = new Map();
 const offTopicState = new Map();
 const replyCache = new Map();
 let cachedProfile = null;
+let cachedFallback = null;
 
 async function loadProfile() {
   if (cachedProfile !== null) return cachedProfile;
   cachedProfile = await readFile(DATA_PATH, 'utf8');
   return cachedProfile;
+}
+
+async function loadFallbackData() {
+  if (cachedFallback !== null) return cachedFallback;
+  const raw = await readFile(FALLBACK_PATH, 'utf8');
+  cachedFallback = JSON.parse(raw);
+  return cachedFallback;
 }
 
 function json(body, status = 200, extraHeaders = {}) {
@@ -189,12 +202,84 @@ function preCheckMessage(text) {
   if (isGibberish || OBVIOUS_OFF_TOPIC_RE.test(text) || OFF_TOPIC_TOPIC_RE.test(text)) {
     return {
       kind: 'off_topic',
-      reply:
-        "I only answer questions about Kruthin Raj—his projects, ParkingBase internship, skills, education, or contact info.",
+      reply: OFF_TOPIC_DEFAULT,
     };
   }
 
   return null;
+}
+
+function tokenize(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9.+]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function scoreFallbackEntry(entry, normalizedText, tokens) {
+  let score = 0;
+
+  for (const phrase of entry.phrases || []) {
+    if (normalizedText.includes(phrase)) {
+      score += 6;
+    }
+  }
+
+  const tokenSet = new Set(tokens);
+  for (const kw of entry.keywords || []) {
+    if (tokenSet.has(kw)) {
+      score += 3;
+    } else if (
+      kw.length >= 4 &&
+      tokens.some((t) => t.length >= 4 && (t.startsWith(kw) || kw.startsWith(t)))
+    ) {
+      score += 2;
+    }
+  }
+
+  return score > 0 ? score + (entry.priority || 0) * 0.1 : 0;
+}
+
+async function resolveFallback(questionText) {
+  try {
+    const data = await loadFallbackData();
+    const normalizedText = normalizeQuestion(questionText).replace(/[^a-z0-9.+ ]+/g, ' ');
+    const tokens = tokenize(questionText);
+
+    const scored = (data.entries || [])
+      .map((entry) => ({ entry, score: scoreFallbackEntry(entry, normalizedText, tokens) }))
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score);
+
+    if (scored.length === 0) {
+      if (PORTFOLIO_KEYWORD_RE.test(questionText)) {
+        return { matched: true, reply: data.defaultReply };
+      }
+      return { matched: false, reply: null };
+    }
+
+    const best = scored[0];
+    const second = scored[1];
+    // Combine up to two strong matches when the visitor asks about multiple topics.
+    if (second && second.score >= 8 && second.score >= best.score * 0.7) {
+      return { matched: true, reply: `${best.entry.reply}\n\n${second.entry.reply}` };
+    }
+
+    return { matched: true, reply: best.entry.reply };
+  } catch (err) {
+    console.error('Failed to load fallback responses:', err);
+    return { matched: false, reply: null };
+  }
+}
+
+async function respondWithFallback(ip, questionText) {
+  const result = await resolveFallback(questionText);
+  if (result.matched && result.reply) {
+    return json({ reply: result.reply, fallback: true });
+  }
+  return offTopicReplyResponse(ip, OFF_TOPIC_DEFAULT, { fallback: true });
 }
 
 function buildSystemInstruction(profileText) {
@@ -233,9 +318,12 @@ function sanitizeMessages(rawMessages) {
 }
 
 async function callGemini({ apiKey, model, systemInstruction, contents, signal }) {
+  const timeoutSignal = AbortSignal.timeout(GEMINI_TIMEOUT_MS);
+  const combinedSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
+
   const response = await fetch(`${GEMINI_BASE}/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
-    signal,
+    signal: combinedSignal,
     headers: {
       'Content-Type': 'application/json',
       'x-goog-api-key': apiKey,
@@ -255,12 +343,6 @@ async function callGemini({ apiKey, model, systemInstruction, contents, signal }
 }
 
 export async function POST(request) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    console.error('Missing GEMINI_API_KEY environment variable');
-    return json({ error: 'Chat service is not configured yet.' }, 503);
-  }
-
   const ip = getClientIp(request);
 
   const activeCooldown = getCooldownRemainingSeconds(ip);
@@ -312,12 +394,18 @@ export async function POST(request) {
     }
   }
 
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    console.error('Missing GEMINI_API_KEY environment variable; using fallback responses.');
+    return respondWithFallback(ip, latestUserText);
+  }
+
   let profileText;
   try {
     profileText = await loadProfile();
   } catch (err) {
-    console.error('Failed to read portfolio knowledge file:', err);
-    return json({ error: 'Portfolio knowledge base could not be loaded.' }, 500);
+    console.error('Failed to read portfolio knowledge file; using fallback responses:', err);
+    return respondWithFallback(ip, latestUserText);
   }
 
   const configuredModel = process.env.GEMINI_MODEL?.trim();
@@ -346,16 +434,12 @@ export async function POST(request) {
             .trim() || '';
 
         if (!reply) {
-          return json({
-            reply: "I couldn't answer that. Try asking about Kruthin's projects, internship, or skills.",
-          });
+          return respondWithFallback(ip, latestUserText);
         }
 
         const isOffTopic = /^\[OFF_TOPIC\]\s*/i.test(reply);
         if (isOffTopic) {
-          const clean =
-            reply.replace(/^\[OFF_TOPIC\]\s*/i, '').trim() ||
-            'I only answer questions about Kruthin Raj—his projects, skills, experience, or contact info.';
+          const clean = reply.replace(/^\[OFF_TOPIC\]\s*/i, '').trim() || OFF_TOPIC_DEFAULT;
           if (isStandalone) setCachedReply(latestUserText, clean, true);
           return offTopicReplyResponse(ip, clean, { model });
         }
@@ -367,18 +451,17 @@ export async function POST(request) {
       if (lastResult.status !== 404) break;
     }
 
-    if (lastResult?.status === 429) {
-      console.error('Gemini API rate limit hit:', lastResult.data?.error?.message || lastResult.status);
-      return json({ error: 'The AI assistant hit its free-tier rate limit. Please try again in a moment.' }, 429);
-    }
-
-    console.error('Gemini API error:', lastResult?.status, lastResult?.data);
-    return json({ error: 'Could not get a response right now. Please try again shortly.' }, 502);
+    console.error(
+      'Gemini API unavailable; falling back:',
+      lastResult?.status,
+      lastResult?.data?.error?.message || ''
+    );
+    return respondWithFallback(ip, latestUserText);
   } catch (err) {
-    if (err?.name === 'AbortError') {
+    if (err?.name === 'AbortError' && request.signal?.aborted) {
       return json({ error: 'Request cancelled.' }, 499);
     }
-    console.error('Chat handler unexpected failure:', err);
-    return json({ error: 'Something went wrong while reaching the assistant.' }, 500);
+    console.error('Gemini request failed; using fallback responses:', err?.message || err);
+    return respondWithFallback(ip, latestUserText);
   }
 }

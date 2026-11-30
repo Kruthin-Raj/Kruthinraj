@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/chat.mjs": {
-      "includeFiles": "data/kruthin.md",
+      "includeFiles": "data/**",
       "supportsCancellation": true
     }
   }

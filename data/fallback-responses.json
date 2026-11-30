@@ -1,0 +1,236 @@
+{
+  "defaultReply": "Kruthin Raj is a Software Engineering Intern at ParkingBase and a 4th-year B.Tech (AI & Data Science) student at The Apollo University (9.02 CGPA), open to internships and new-grad roles. Ask about his ParkingBase work, projects (SkillBridge, EasyDel, TypeBrawl, NestOs), tech stack, LeetCode, or contact info (kruthin123@gmail.com).",
+  "entries": [
+    {
+      "id": "overview-who",
+      "priority": 2,
+      "phrases": ["who is kruthin", "about kruthin", "about you", "tell me about yourself", "introduce yourself", "who are you", "your profile", "his profile"],
+      "keywords": ["who", "about", "bio", "overview", "yourself", "himself", "portfolio", "background", "philosophy", "summary", "profile"],
+      "reply": "Kundanam Kruthin Raj is a software engineer from Chittoor, Andhra Pradesh, currently interning at ParkingBase and in his 4th year of B.Tech (AI & Data Science) at The Apollo University (9.02 CGPA). He focuses on solid engineering foundations—automated API test harnesses, offline-first sync, and server-side security."
+    },
+    {
+      "id": "availability-hire",
+      "priority": 3,
+      "phrases": ["open to work", "open to roles", "hire you", "hire him", "why hire", "looking for", "new grad", "job search", "available for"],
+      "keywords": ["hire", "hiring", "recruit", "recruiter", "available", "availability", "status", "opportunity", "opportunities", "fulltime", "role", "roles", "job", "jobs", "graduate", "grad"],
+      "reply": "Kruthin is open to software engineering internships and new-grad roles. While exploring broadly across backend, frontend, testing, and DevOps during college, he commits with 100% single-minded focus once hired into a team. Reach him at kruthin123@gmail.com."
+    },
+    {
+      "id": "work-ethic",
+      "priority": 2,
+      "phrases": ["work ethic", "how do you work", "engineering style", "your approach", "his approach", "strengths"],
+      "keywords": ["ethic", "focus", "ownership", "mindset", "approach", "philosophy", "strength", "strengths", "style", "versatile", "versatility"],
+      "reply": "Kruthin believes features are easy to demo, while the foundation underneath—automated tests, offline-safe sync, and server-side authorization—decides whether software still works in a year. He builds range across the stack while studying, then locks in with full ownership on the job."
+    },
+    {
+      "id": "location",
+      "priority": 2,
+      "phrases": ["where are you from", "where is he from", "based in", "live in", "your location", "his location"],
+      "keywords": ["where", "location", "city", "chittoor", "andhra", "pradesh", "india", "from", "based"],
+      "reply": "Kruthin Raj is from Chittoor, Andhra Pradesh, India."
+    },
+    {
+      "id": "parkingbase-overview",
+      "priority": 4,
+      "phrases": ["parkingbase", "parking base", "current role", "current internship", "working now", "building now", "current job"],
+      "keywords": ["parkingbase", "intern", "internship", "currently", "present", "company", "saas", "parking", "payment", "experience"],
+      "reply": "Since June 2026, Kruthin has been a Software Engineering Intern at ParkingBase (a multi-tenant parking SaaS handling live payment data). He became the first contributor to build automated API testing for their Spring Boot backend and also resolves Aikido security findings across Spring Boot and Node.js/React."
+    },
+    {
+      "id": "parkingbase-testing",
+      "priority": 5,
+      "phrases": ["api test", "test automation", "baseapitest", "rest assured", "testcontainers", "gradle tagging", "bdd"],
+      "keywords": ["baseapitest", "restassured", "testcontainers", "gradle", "bdd", "automation", "automated", "ci", "pr", "pull"],
+      "reply": "At ParkingBase, Kruthin designed their reusable API test automation foundation from scratch: a shared BaseApiTest, ticket-readable BDD-style specs, Testcontainers for real database isolation, JWT-authenticated endpoint coverage, and Gradle tagging so CI runs the right suite on every pull request."
+    },
+    {
+      "id": "parkingbase-security",
+      "priority": 4,
+      "phrases": ["security findings", "aikido", "authorization gaps", "unbound query"],
+      "keywords": ["aikido", "jira", "agile", "vulnerability", "vulnerabilities", "authorization", "findings", "remediation"],
+      "reply": "Alongside test automation at ParkingBase, Kruthin closes security findings flagged by Aikido across Spring Boot and Node.js/React services—fixing authorization gaps, unbound query parameters, and swallowed errors—shipping in reviewed increments on an Agile, Jira-driven team."
+    },
+    {
+      "id": "projects-overview",
+      "priority": 3,
+      "phrases": ["what have you built", "what did he build", "your projects", "his projects", "selected work", "all projects"],
+      "keywords": ["project", "projects", "built", "shipped", "apps", "applications", "work", "showcase"],
+      "reply": "Kruthin designed, built, tested, and deployed four end-to-end projects: SkillBridge (campus freelancing marketplace), EasyDel (offline-first delivery route optimizer), TypeBrawl (real-time multiplayer typing game), and NestOs (role-based PG & hostel platform)."
+    },
+    {
+      "id": "skillbridge-overview",
+      "priority": 5,
+      "phrases": ["skillbridge", "skill bridge", "freelancing marketplace", "skill exchange"],
+      "keywords": ["skillbridge", "campus", "freelance", "freelancing", "marketplace", "bidding"],
+      "reply": "SkillBridge is a verified-campus freelancing and skill-exchange marketplace with paid tasks (anonymous bidding), direct skill exchange, and team finding. Live: https://skill-bridge-khaki-kappa.vercel.app · Source: https://github.com/Kruthin-Raj/SkillBridge"
+    },
+    {
+      "id": "skillbridge-platforms",
+      "priority": 5,
+      "phrases": ["four platforms", "one codebase", "android apk", "windows desktop", "github actions", "coderabbit"],
+      "keywords": ["capacitor", "pwa", "apk", "windows", "desktop", "android", "coderabbit", "actions", "pipeline"],
+      "reply": "SkillBridge ships four platforms from one codebase—web app, installable PWA, native Android APK via Capacitor, and a portable Windows desktop launcher—built by two GitHub Actions pipelines with CodeRabbit reviewing every PR."
+    },
+    {
+      "id": "skillbridge-features",
+      "priority": 5,
+      "phrases": ["damerau", "levenshtein", "typo tolerant", "upi settlement", "sse live alerts"],
+      "keywords": ["damerau", "levenshtein", "typo", "upi", "sse", "supabase", "zod", "vite", "admin"],
+      "reply": "SkillBridge uses React 18, Vite, Express, Zod, Supabase, and JWT, featuring typo-tolerant Damerau-Levenshtein search (e.g., \"pyhton\" finds Python), UPI settlement, SSE live alerts, and an admin panel."
+    },
+    {
+      "id": "easydel-overview",
+      "priority": 5,
+      "phrases": ["easydel", "easy del", "delivery route", "recurring beats", "8 character code"],
+      "keywords": ["easydel", "delivery", "route", "routing", "rider", "riders", "beat", "beats"],
+      "reply": "EasyDel is a delivery route manager built for riders running the same recurring beat each week—record a round once by driving it, replay the optimized route on future days, and share beats via an 8-character code. Live: https://easy-del-web.vercel.app/ · Source: https://github.com/Kruthin-Raj/EasyDel"
+    },
+    {
+      "id": "easydel-routing",
+      "priority": 5,
+      "phrases": ["2 opt", "2-opt", "nearest neighbour", "nearest neighbor", "routingprovider", "osrm", "maplibre"],
+      "keywords": ["osrm", "maplibre", "routingprovider", "algorithm", "optimization", "optimisation", "road"],
+      "reply": "EasyDel optimizes routes using nearest-neighbor construction refined by 2-opt improvement over real OSRM road distances, behind a swappable RoutingProvider interface, with MapLibre GL for maps, Next.js 16, TypeScript, Prisma, and PostgreSQL."
+    },
+    {
+      "id": "easydel-offline",
+      "priority": 5,
+      "phrases": ["offline first", "offline-first", "watermelondb", "idempotent sync", "144 vitest"],
+      "keywords": ["watermelondb", "sqlite", "offline", "sync", "idempotent", "expo", "vitest", "144"],
+      "reply": "EasyDel's Expo Android client is offline-first on WatermelonDB SQLite with idempotent sync so it works even with no signal, backed by 144 Vitest tests and CI E2E scripts."
+    },
+    {
+      "id": "typebrawl-overview",
+      "priority": 5,
+      "phrases": ["typebrawl", "type brawl", "typing game", "word blitz", "bomb pass"],
+      "keywords": ["typebrawl", "typing", "game", "multiplayer", "blitz", "bomb", "elimination", "solo"],
+      "reply": "TypeBrawl is a real-time multiplayer typing game featuring Word Blitz, turn-based Bomb Pass, Elimination, private friend rooms, and an 8-mode solo practice hub. Live: https://type-brawl.vercel.app · Source: https://github.com/Kruthin-Raj/TypeBrawl"
+    },
+    {
+      "id": "typebrawl-stack",
+      "priority": 5,
+      "phrases": ["pnpm monorepo", "socket io", "shared game types"],
+      "keywords": ["socketio", "socket", "monorepo", "pnpm", "realtime", "rooms"],
+      "reply": "TypeBrawl runs a Socket.IO game server and Next.js client inside a pnpm monorepo so shared game types stay the single source of truth, deployed on Vercel."
+    },
+    {
+      "id": "nestos-overview",
+      "priority": 5,
+      "phrases": ["nestos", "nest os", "pg management", "hostel management"],
+      "keywords": ["nestos", "pg", "hostel", "owner", "tenant", "bookings", "rooms", "beds"],
+      "reply": "NestOs is a PG & hostel management platform supporting Owner, Tenant, and Admin roles over rooms, beds, bookings, visits, and notices with server-side permission enforcement. Source: https://github.com/Kruthin-Raj/NestOs"
+    },
+    {
+      "id": "nestos-auth-geo",
+      "priority": 5,
+      "phrases": ["httponly cookies", "find a pg", "bounding box", "haversine", "tanstack query"],
+      "keywords": ["httponly", "cookies", "haversine", "bounding", "tanstack", "prisma", "express"],
+      "reply": "NestOs (React 19, TypeScript, Express 5, Prisma 7, PostgreSQL, TanStack Query) keeps JWT auth in httpOnly cookies rather than localStorage and powers \"Find a PG near me\" with a bounding-box SQL pre-filter + Haversine ranking."
+    },
+    {
+      "id": "stack-overview",
+      "priority": 3,
+      "phrases": ["tech stack", "what tools", "what technologies", "toolkit", "technical skills"],
+      "keywords": ["stack", "toolkit", "tech", "technology", "technologies", "skills", "skill", "tools"],
+      "reply": "Kruthin's core stack spans Java, TypeScript/JavaScript, Python, C, and SQL; Spring Boot, Node.js, Express, and Next.js on the backend; React, Vite, Tailwind, Expo, and Capacitor on the frontend; plus REST Assured, Testcontainers, Vitest, Playwright, PostgreSQL, Docker, and GitHub Actions."
+    },
+    {
+      "id": "stack-languages",
+      "priority": 4,
+      "phrases": ["programming languages", "what languages do you code", "coding languages"],
+      "keywords": ["java", "javascript", "typescript", "python", "sql", "code", "programming"],
+      "reply": "Kruthin codes in Java, JavaScript, TypeScript, Python, C, and SQL."
+    },
+    {
+      "id": "stack-backend",
+      "priority": 4,
+      "phrases": ["backend stack", "backend frameworks", "server side"],
+      "keywords": ["backend", "spring", "boot", "node", "nodejs", "express", "nextjs", "rest", "api", "apis", "prisma", "zod"],
+      "reply": "On the backend, Kruthin works with Spring Boot, Node.js, Express, Next.js, REST APIs, Socket.IO, Prisma, and Zod."
+    },
+    {
+      "id": "stack-frontend",
+      "priority": 4,
+      "phrases": ["frontend stack", "mobile development", "react native"],
+      "keywords": ["frontend", "react", "vite", "tailwind", "css", "html", "expo", "mobile", "native"],
+      "reply": "On the frontend and mobile side, Kruthin uses React, Vite, Tailwind CSS, MapLibre GL, Expo / React Native, and Capacitor / PWA."
+    },
+    {
+      "id": "stack-testing",
+      "priority": 4,
+      "phrases": ["testing tools", "qa tools", "automated testing", "test frameworks"],
+      "keywords": ["testing", "test", "tests", "qa", "vitest", "playwright", "postman", "swagger", "openapi"],
+      "reply": "For testing and API quality, Kruthin uses REST Assured, Testcontainers, Vitest, Playwright, Postman, and Swagger / OpenAPI."
+    },
+    {
+      "id": "stack-databases-security",
+      "priority": 4,
+      "phrases": ["which databases", "database experience", "auth and security"],
+      "keywords": ["database", "databases", "db", "postgres", "postgresql", "mysql", "mongodb", "supabase", "jwt", "otp", "scrypt", "security"],
+      "reply": "For data and security, Kruthin works with PostgreSQL, Supabase, MySQL, MongoDB, JWT, Email OTP, scrypt, and Aikido."
+    },
+    {
+      "id": "stack-devops-tooling",
+      "priority": 4,
+      "phrases": ["devops tools", "ci cd", "version control", "deployment tools"],
+      "keywords": ["docker", "git", "github", "bitbucket", "jira", "vercel", "pnpm", "devops", "ci", "cd"],
+      "reply": "Kruthin's tooling workflow includes Docker, Git, GitHub Actions, CodeRabbit, Bitbucket, Jira, Vercel, and pnpm."
+    },
+    {
+      "id": "education-btech",
+      "priority": 4,
+      "phrases": ["apollo university", "btech", "b.tech", "cgpa", "graduation", "college", "degree"],
+      "keywords": ["education", "college", "university", "apollo", "btech", "degree", "cgpa", "gpa", "2027", "study", "studying", "ai", "data"],
+      "reply": "Kruthin is in his 4th year of a B.Tech in Artificial Intelligence & Data Science at The Apollo University (2023–2027) with a 9.02 / 10 CGPA."
+    },
+    {
+      "id": "education-school",
+      "priority": 4,
+      "phrases": ["intermediate", "sri vivekananda", "keshava reddy", "high school", "10th", "12th"],
+      "keywords": ["school", "intermediate", "mpc", "vivekananda", "keshava", "reddy", "secondary", "marks", "percentage"],
+      "reply": "Before university, Kruthin completed Intermediate (MPC) at Sri Vivekananda Jr College (2021–2023) with 91.1% and Secondary school at Keshava Reddy School (2020) with a 9.7 / 10 CGPA."
+    },
+    {
+      "id": "certifications-awards",
+      "priority": 4,
+      "phrases": ["google cloud", "quantum fundamentals", "poster competition", "2nd prize", "c programming", "tutored peers"],
+      "keywords": ["certification", "certifications", "certificate", "certified", "award", "awards", "prize", "google", "skillboost", "quantum", "amaravati", "poster", "c", "tutor"],
+      "reply": "Kruthin's certifications and awards include C Programming (certified; he also tutored classmates), Google Cloud Computing Foundations (Google SkillBoost), Quantum Fundamentals (Amaravati Quantum Valley), and 2nd Prize in the AI Poster Competition at The Apollo University."
+    },
+    {
+      "id": "virtual-internships",
+      "priority": 4,
+      "phrases": ["virtual internship", "apex planet", "elevate labs", "apr 2025"],
+      "keywords": ["virtual", "apex", "planet", "elevate", "labs", "2025"],
+      "reply": "In April 2025, Kruthin completed two virtual internships: Web Development at Apex Planet and DevOps at Elevate Labs (in addition to his current Software Engineering Internship at ParkingBase)."
+    },
+    {
+      "id": "spoken-languages",
+      "priority": 4,
+      "phrases": ["spoken languages", "languages do you speak", "what languages can he speak", "speak telugu", "speak tamil", "speak hindi"],
+      "keywords": ["speak", "speaks", "spoken", "english", "telugu", "hindi", "tamil"],
+      "reply": "Kruthin speaks four languages: English, Telugu, Hindi, and Tamil."
+    },
+    {
+      "id": "dsa-leetcode",
+      "priority": 5,
+      "phrases": ["leetcode", "leet code", "leetcode profile", "coding profile", "problem solving", "data structures"],
+      "keywords": ["leetcode", "dsa", "algorithms", "competitive", "coding", "practice"],
+      "reply": "Kruthin regularly practices Data Structures & Algorithms (DSA) on LeetCode: https://leetcode.com/u/Kruthin_Raj/"
+    },
+    {
+      "id": "hobbies-interests",
+      "priority": 4,
+      "phrases": ["free time", "spare time", "outside work", "what are your hobbies", "what are his hobbies", "hobbies", "interests"],
+      "keywords": ["hobby", "hobbies", "interest", "interests", "downtime", "sports", "gaming", "games", "documentaries", "documentary", "unwind"],
+      "reply": "Outside coursework and his internship, Kruthin spends most of his time building end-to-end projects, studying CS/backend architecture, and practicing DSA on LeetCode. He also enjoys science/history/engineering documentaries and unwinds with sports and occasional gaming."
+    },
+    {
+      "id": "contact-all",
+      "priority": 4,
+      "phrases": ["how to contact", "reach out", "reach him", "email address", "phone number", "social links", "github link", "linkedin link", "his github", "his linkedin", "his email"],
+      "keywords": ["contact", "email", "mail", "phone", "call", "number", "github", "linkedin", "reach", "connect", "links", "resume", "cv"],
+      "reply": "You can reach Kruthin at kruthin123@gmail.com or +91 86862 36409. Links: GitHub (https://github.com/Kruthin-Raj), LinkedIn (https://linkedin.com/in/kruthin-raj), and LeetCode (https://leetcode.com/u/Kruthin_Raj/)."
+    }
+  ]
+}
