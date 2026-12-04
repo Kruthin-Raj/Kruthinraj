@@ -33,10 +33,16 @@
   <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="menu">
     <span class="navtoggle-txt" data-open="Close" data-closed="Menu">Menu</span>
   </button>
-  <a class="hire" href="mailto:kruthin123@gmail.com?subject=Let%27s%20work%20together&amp;body=Hi%20Kruthin%2C%0A%0A">
-    <svg class="hire-dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 20 7 23l4-2.6"/></svg>
-    <span>Hire me</span>
-  </a>
+  <div class="topbar-actions">
+    <a class="topbar-cta" href="KruthinRaj_Resume_OnePage.pdf" download="Kruthin_Raj_Resume.pdf" aria-label="Download Resume (PDF)" title="Download Resume">
+      <svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <span>Resume</span>
+    </a>
+    <a class="hire topbar-cta" href="mailto:kruthin123@gmail.com?subject=Let%27s%20work%20together&amp;body=Hi%20Kruthin%2C%0A%0A" aria-label="Hire me" title="Email Kruthin">
+      <svg class="hire-dot cta-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 20 7 23l4-2.6"/></svg>
+      <span>Hire me</span>
+    </a>
+  </div>
 </header>
 
 <nav class="menu" id="menu" hidden>
@@ -307,7 +313,10 @@
         <span class="eyebrow">05 — Say hello</span>
         <h2>Got something<br>worth <em>building</em>?</h2>
         <p>I'm open to software engineering internships and new-grad roles, and I'm always happy to talk about testing, backends, or why your API needs a <code>BaseApiTest</code>.</p>
-        <a class="btn btn-lg" href="mailto:kruthin123@gmail.com?subject=Let%27s%20work%20together&amp;body=Hi%20Kruthin%2C%0A%0A">Email me</a>
+        <div class="actions">
+          <a class="btn btn-lg" href="mailto:kruthin123@gmail.com?subject=Let%27s%20work%20together&amp;body=Hi%20Kruthin%2C%0A%0A">Email me</a>
+          <a class="btn btn-lg btn-ghost" href="KruthinRaj_Resume_OnePage.pdf" download="Kruthin_Raj_Resume.pdf">Download resume</a>
+        </div>
         <ul class="contact-links">
           <li><a href="mailto:kruthin123@gmail.com">kruthin123@gmail.com</a></li>
           <li><a href="tel:+918686236409">+91 86862 36409</a></li>

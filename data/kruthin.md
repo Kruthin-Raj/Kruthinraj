@@ -98,7 +98,7 @@
 ## Contact & Profiles
 - **Email:** kruthin123@gmail.com
 - **Phone:** +91 86862 36409
-- **Resume (PDF):** https://drive.google.com/file/d/1BodoieYBG-Vi65Q1fEe_D2hQGiprc717/view
+- **Resume (PDF):** https://drive.google.com/file/d/1BodoieYBG-Vi65Q1fEe_D2hQGiprc717/view (also downloadable directly from the Resume button in the top bar or Contact section at `/KruthinRaj_Resume_OnePage.pdf`)
 - **GitHub:** https://github.com/Kruthin-Raj
 - **LinkedIn:** https://linkedin.com/in/kruthin-raj
 - **LeetCode:** https://leetcode.com/u/Kruthin_Raj/
