@@ -76,7 +76,7 @@
 - **Tooling:** Docker, Git, GitHub Actions, CodeRabbit, Bitbucket, Jira, Vercel, pnpm
 
 ## Education
-- **B.Tech in Artificial Intelligence & Data Science** — The Apollo University (2023–2027) · CGPA: 9.02 / 10. Currently in the 8th and final semester; graduates April 2027.
+- **B.Tech in Artificial Intelligence & Data Science** — The Apollo University (2023–2027) · CGPA: 9.15 / 10. Currently in the 8th and final semester; graduates April 2027.
 - **Intermediate (MPC)** — Sri Vivekananda Jr College (2021–2023) · 91.1%
 - **Secondary** — Keshava Reddy School (2020) · CGPA: 9.7 / 10
 

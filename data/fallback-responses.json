@@ -1,12 +1,12 @@
 {
-  "defaultReply": "Kruthin Raj is a Software Engineering Intern at ParkingBase and a final-semester B.Tech (AI & Data Science) student at The Apollo University (9.02 CGPA), graduating April 2027 and open to internships and new-grad roles. Ask about his ParkingBase work, projects (SkillBridge, EasyDel, TypeBrawl, NestOs), tech stack, LeetCode, resume, or contact info (kruthin123@gmail.com).",
+  "defaultReply": "Kruthin Raj is a Software Engineering Intern at ParkingBase and a final-semester B.Tech (AI & Data Science) student at The Apollo University (9.15 CGPA), graduating April 2027 and open to internships and new-grad roles. Ask about his ParkingBase work, projects (SkillBridge, EasyDel, TypeBrawl, NestOs), tech stack, LeetCode, resume, or contact info (kruthin123@gmail.com).",
   "entries": [
     {
       "id": "overview-who",
       "priority": 2,
       "phrases": ["who is kruthin", "about kruthin", "about you", "tell me about yourself", "introduce yourself", "who are you", "your profile", "his profile"],
       "keywords": ["who", "about", "bio", "overview", "yourself", "himself", "portfolio", "background", "philosophy", "summary", "profile"],
-      "reply": "Kundanam Kruthin Raj is a software engineer from Chittoor, Andhra Pradesh, currently interning at ParkingBase and in the final semester of a B.Tech (AI & Data Science) at The Apollo University (9.02 CGPA). He focuses on solid engineering foundations—automated API test harnesses, offline-first sync, and server-side security."
+      "reply": "Kundanam Kruthin Raj is a software engineer from Chittoor, Andhra Pradesh, currently interning at ParkingBase and in the final semester of a B.Tech (AI & Data Science) at The Apollo University (9.15 CGPA). He focuses on solid engineering foundations—automated API test harnesses, offline-first sync, and server-side security."
     },
     {
       "id": "availability-hire",
@@ -181,7 +181,7 @@
       "priority": 4,
       "phrases": ["apollo university", "btech", "b.tech", "cgpa", "graduation", "college", "degree"],
       "keywords": ["education", "college", "university", "apollo", "btech", "degree", "cgpa", "gpa", "2027", "study", "studying", "ai", "data"],
-      "reply": "Kruthin is in the 8th and final semester of a B.Tech in Artificial Intelligence & Data Science at The Apollo University (2023–2027) with a 9.02 / 10 CGPA, graduating April 2027."
+      "reply": "Kruthin is in the 8th and final semester of a B.Tech in Artificial Intelligence & Data Science at The Apollo University (2023–2027) with a 9.15 / 10 CGPA, graduating April 2027."
     },
     {
       "id": "education-school",
