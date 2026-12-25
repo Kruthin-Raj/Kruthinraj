@@ -23,7 +23,7 @@
   - Closes security findings flagged by Aikido across both the Spring Boot and Node.js / React services—fixing authorization gaps, unbound query parameters, and error handling that quietly swallowed failures.
   - Works in an Agile, Jira-driven team shipping reviewed increments.
 
-## Projects (all designed, built, tested, and deployed end to end)
+## Main Projects (all designed, built, tested, and deployed end to end)
 
 ### 1. SkillBridge
 - **Tagline:** Campus freelancing & skill-exchange marketplace
@@ -66,6 +66,29 @@
   - Three roles—Owner, Tenant, Admin—managing rooms, beds, bookings, visits, and notices, with permissions enforced server-side.
   - Authentication uses JWT stored in `httpOnly` cookies rather than `localStorage`.
   - "Find a PG near me" uses a bounding-box SQL pre-filter followed by Haversine ranking.
+
+## Newer Projects
+The tech stacks here describe the projects themselves, not Kruthin's main skills. He lists BullMQ, Redis and Elasticsearch as working knowledge only; C# and OpenGL are not among his skills.
+
+### 5. The Smallest Sun
+- **Tagline:** Story platformer for Windows, under 1 MB
+- **Download (itch.io):** https://kruthin-raj.itch.io/the-smallest-sun
+- **Source Code:** https://github.com/Kruthin-Raj/Terminal-Indie
+- **Tech Stack:** C#, OpenGL 3.3, no game engine or third-party libraries
+- **Highlights:**
+  - You play the last spark after the sun goes out; your light is both how you see and your life.
+  - Six chapters, a boss fight and a secret chapter, for one or two players.
+  - Plays in HD or as coloured text inside a terminal. Released December 2026.
+
+### 6. Outbox Scheduler
+- **Tagline:** Email campaign scheduler with a dashboard
+- **Status:** Not deployed yet; runs locally because it needs an always-on worker. There is no live link.
+- **Source Code:** https://github.com/Kruthin-Raj/Outbox-Scheduler
+- **Tech Stack:** TypeScript, Express 5, BullMQ, Redis, PostgreSQL, Elasticsearch, React 19
+- **Highlights:**
+  - Sends one email per recipient from a chosen start time, with hourly limits and a minimum gap between sends.
+  - Emails over the limit move to the next hour in order, with a Slack alert if Slack is connected.
+  - Pending jobs survive restarts. Uses Ethereal, a test mail service, so nothing reaches real inboxes.
 
 ## Technical Toolkit
 - **Languages:** Java, JavaScript, TypeScript, Python, C, SQL

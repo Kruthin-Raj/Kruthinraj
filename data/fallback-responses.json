@@ -1,5 +1,5 @@
 {
-  "defaultReply": "Kruthin Raj is a Software Engineering Intern at ParkingBase and a final-semester B.Tech (AI & Data Science) student at The Apollo University (9.15 CGPA), graduating April 2027 and open to internships and new-grad roles. Ask about his ParkingBase work, projects (SkillBridge, EasyDel, TypeBrawl, NestOs), tech stack, LeetCode, resume, or contact info (kruthin123@gmail.com).",
+  "defaultReply": "Kruthin Raj is a Software Engineering Intern at ParkingBase and a final-semester B.Tech (AI & Data Science) student at The Apollo University (9.15 CGPA), graduating April 2027 and open to internships and new-grad roles. Ask about his ParkingBase work, projects (SkillBridge, EasyDel, TypeBrawl, NestOs, The Smallest Sun, Outbox Scheduler), tech stack, LeetCode, resume, or contact info (kruthin123@gmail.com).",
   "entries": [
     {
       "id": "overview-who",
@@ -55,7 +55,7 @@
       "priority": 3,
       "phrases": ["what have you built", "what did he build", "your projects", "his projects", "selected work", "all projects"],
       "keywords": ["project", "projects", "built", "shipped", "apps", "applications", "work", "showcase"],
-      "reply": "Kruthin designed, built, tested, and deployed four end-to-end projects: SkillBridge (campus freelancing marketplace), EasyDel (offline-first delivery route optimizer), TypeBrawl (real-time multiplayer typing game), and NestOs (role-based PG & hostel platform)."
+      "reply": "Kruthin designed, built, tested, and deployed four end-to-end projects: SkillBridge (campus freelancing marketplace), EasyDel (offline-first delivery route optimizer), TypeBrawl (real-time multiplayer typing game), and NestOs (role-based PG & hostel platform). Newer: The Smallest Sun (a story platformer for Windows, out on itch.io) and Outbox Scheduler (an email campaign scheduler, not deployed yet)."
     },
     {
       "id": "skillbridge-overview",
@@ -102,7 +102,7 @@
     {
       "id": "typebrawl-overview",
       "priority": 5,
-      "phrases": ["typebrawl", "type brawl", "typing game", "word blitz", "bomb pass"],
+      "phrases": ["typebrawl", "type brawl", "typing game", "word blitz", "bomb pass", "games did", "games has", "games have"],
       "keywords": ["typebrawl", "typing", "game", "multiplayer", "blitz", "bomb", "elimination", "solo"],
       "reply": "TypeBrawl is a real-time multiplayer typing game featuring Word Blitz, turn-based Bomb Pass, Elimination, private friend rooms, and an 8-mode solo practice hub. Live: https://type-brawl.vercel.app · Source: https://github.com/Kruthin-Raj/TypeBrawl"
     },
@@ -126,6 +126,20 @@
       "phrases": ["httponly cookies", "find a pg", "bounding box", "haversine", "tanstack query"],
       "keywords": ["httponly", "cookies", "haversine", "bounding", "tanstack", "prisma", "express"],
       "reply": "NestOs (React 19, TypeScript, Express 5, Prisma 7, PostgreSQL, TanStack Query) keeps JWT auth in httpOnly cookies rather than localStorage and powers \"Find a PG near me\" with a bounding-box SQL pre-filter + Haversine ranking."
+    },
+    {
+      "id": "smallest-sun",
+      "priority": 5,
+      "phrases": ["smallest sun", "terminal indie", "terminal game", "indie game", "itch.io", "windows game", "story platformer", "games did", "games has", "games have"],
+      "keywords": ["smallest", "sun", "indie", "itch", "itch.io", "platformer", "terminal", "game"],
+      "reply": "The Smallest Sun is a story platformer for Windows, under 1 MB, playable in HD or inside a terminal. It has six chapters, a boss fight, and a two-player mode, and runs on its own small engine with no third-party libraries. Download: https://kruthin-raj.itch.io/the-smallest-sun · Source: https://github.com/Kruthin-Raj/Terminal-Indie"
+    },
+    {
+      "id": "outbox-scheduler",
+      "priority": 5,
+      "phrases": ["outbox", "email scheduler", "email campaign", "schedule emails"],
+      "keywords": ["outbox", "scheduler", "campaign", "campaigns", "bullmq", "redis", "elasticsearch", "slack"],
+      "reply": "Outbox Scheduler is an email campaign scheduler with hourly limits, a minimum gap between sends, Slack alerts, and a queue that survives restarts. It isn't deployed yet, so it runs locally for now. Source: https://github.com/Kruthin-Raj/Outbox-Scheduler"
     },
     {
       "id": "stack-overview",

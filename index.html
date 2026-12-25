@@ -54,7 +54,7 @@
   </ul>
   <ol class="menu-list">
     <li><a href="#top"><span>Home</span></a><p>Back to the top of the page.</p></li>
-    <li><a href="#work"><span>Work</span></a><p>Four things I designed, shipped and maintain.</p></li>
+    <li><a href="#work"><span>Work</span></a><p>Four things I shipped end to end, and two newer ones.</p></li>
     <li><a href="#now"><span>Now</span></a><p>What I'm building at ParkingBase today.</p></li>
     <li><a href="#toolkit"><span>Toolkit</span></a><p>The languages and tools I actually reach for.</p></li>
     <li><a href="#about"><span>About</span></a><p>Where I study and where I came from.</p></li>
@@ -235,6 +235,70 @@
             <ul class="chips"><li>React 19</li><li>TypeScript</li><li>Express 5</li><li>Prisma 7</li><li>PostgreSQL</li><li>TanStack Query</li></ul>
             <div class="actions">
               <a class="btn" href="https://github.com/Kruthin-Raj/NestOs" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <header class="subhead reveal">
+        <h3>And two <em>newer</em> ones.</h3>
+        <p class="sechead-note">One is out on itch.io. The other isn't deployed yet.</p>
+      </header>
+
+      <div class="projects">
+
+        <article class="project reveal">
+          <div class="project-art">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <g class="pf"><path d="M14 34h132v18H14z"/><path d="M80 66c4 14 20 20 20 36a20 20 0 0 1-40 0c0-10 6-14 10-20 2 5 4 7 6 8 2-8 0-16 4-24z"/></g>
+              <g class="pl">
+                <rect x="14" y="28" width="132" height="104" rx="8"/>
+                <path d="M14 48h132"/>
+                <path d="M26 38h.01M36 38h.01M46 38h.01"/>
+                <path class="bolt" d="M80 62c4 14 20 20 20 36a20 20 0 0 1-40 0c0-10 6-14 10-20 2 5 4 7 6 8 2-8 0-16 4-24z"/>
+                <path d="M74 99v4M86 99v4"/>
+                <path d="m28 66 8 7-8 7"/>
+                <path d="M28 120h26M106 120h26"/>
+                <path d="M120 74v8M116 78h8M42 100h.01M124 100h.01"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-copy">
+            <h3>The Smallest Sun<span class="dot">.</span></h3>
+            <p class="tagline">Story platformer for Windows, under 1 MB</p>
+            <p>The sun went out, and you are the last spark. Your light is how you see, and it's also your life: stray too long from the lanterns and you go cold. Six chapters, a boss fight and a secret chapter, for one or two players — in HD, or <em>drawn in text inside a terminal</em>.</p>
+            <p><strong>No game engine, no third-party libraries.</strong> It runs on its own small engine: one set of rules drives both the HD and terminal versions, and all the music and sound effects are generated while you play.</p>
+            <ul class="chips"><li>Windows</li><li>C#</li><li>OpenGL 3.3</li><li>1–2 players</li></ul>
+            <div class="actions">
+              <a class="btn" href="https://kruthin-raj.itch.io/the-smallest-sun" target="_blank" rel="noopener">Get it on itch.io</a>
+              <a class="btn btn-ghost" href="https://github.com/Kruthin-Raj/Terminal-Indie" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-art">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <g class="pf"><path d="M14 52h104v72H14z"/><circle cx="118" cy="112" r="26"/></g>
+              <g class="pl">
+                <path d="M86 118H14V46h104v34"/>
+                <path d="m14 48 52 40 52-40"/>
+                <path d="m14 116 34-40"/>
+                <circle cx="118" cy="108" r="26"/>
+                <path class="bolt" d="M118 92v16l11 7"/>
+                <path d="M30 32h72M46 18h40" stroke-dasharray="6 7"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-copy">
+            <h3>Outbox Scheduler<span class="dot">.</span></h3>
+            <p class="tagline">Email campaign scheduler · not deployed yet</p>
+            <p>Pick a start time and it sends one email per recipient, keeping to an hourly limit and a minimum gap between sends. When a sender hits the limit, the remaining emails move to the next hour <em>in order</em>, and a Slack alert goes out if Slack is connected.</p>
+            <p><strong>Restarts don't lose the queue.</strong> Pending jobs wait in Redis, Postgres holds the source of truth, and on startup the worker re-queues anything missing. It needs an always-on worker, so for now it runs locally, sending through a test mail service rather than to real inboxes.</p>
+            <ul class="chips"><li>TypeScript</li><li>Express 5</li><li>BullMQ</li><li>Redis</li><li>PostgreSQL</li><li>Elasticsearch</li><li>React 19</li></ul>
+            <div class="actions">
+              <a class="btn" href="https://github.com/Kruthin-Raj/Outbox-Scheduler" target="_blank" rel="noopener">Source</a>
             </div>
           </div>
         </article>
