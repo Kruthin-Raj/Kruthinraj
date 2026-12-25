@@ -296,11 +296,6 @@ h1 em{font-weight:800}
 .project-copy p em{font-style:italic;color:var(--ink)}
 .project-copy p strong{color:var(--ink);font-weight:600}
 
-.subhead{margin:clamp(4.5rem,9vw,7.5rem) 0 clamp(2.5rem,5vw,4rem);
-  padding-top:clamp(3.5rem,7vw,6rem);border-top:1px solid var(--rule)}
-.subhead h3{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:500}
-.subhead h3 em{font-style:normal;font-weight:800;color:var(--accent)}
-
 /* ── toolkit ───────────────────────────────────────────── */
 .toolkit{margin:0}
 .toolkit > div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,13fr);

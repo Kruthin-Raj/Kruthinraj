@@ -54,7 +54,7 @@
   </ul>
   <ol class="menu-list">
     <li><a href="#top"><span>Home</span></a><p>Back to the top of the page.</p></li>
-    <li><a href="#work"><span>Work</span></a><p>Four things I shipped end to end, and two newer ones.</p></li>
+    <li><a href="#work"><span>Work</span></a><p>Six things I built.</p></li>
     <li><a href="#now"><span>Now</span></a><p>What I'm building at ParkingBase today.</p></li>
     <li><a href="#toolkit"><span>Toolkit</span></a><p>The languages and tools I actually reach for.</p></li>
     <li><a href="#about"><span>About</span></a><p>Where I study and where I came from.</p></li>
@@ -121,8 +121,8 @@
     <div class="wrap">
       <header class="sechead reveal">
         <span class="eyebrow">02 — Selected work</span>
-        <h2>Four things I<br>shipped <em>end&nbsp;to&nbsp;end</em>.</h2>
-        <p class="sechead-note">Every one of these is designed, built, tested and deployed by me — not a tutorial follow-along.</p>
+        <h2>Six things<br>I <em>built</em>.</h2>
+        <p class="sechead-note">Real projects with real problems to solve — not tutorial follow-alongs.</p>
       </header>
 
       <div class="projects">
@@ -239,15 +239,6 @@
           </div>
         </article>
 
-      </div>
-
-      <header class="subhead reveal">
-        <h3>And two <em>newer</em> ones.</h3>
-        <p class="sechead-note">One is out on itch.io. The other isn't deployed yet.</p>
-      </header>
-
-      <div class="projects">
-
         <article class="project reveal">
           <div class="project-art">
             <svg viewBox="0 0 160 160" aria-hidden="true">
@@ -293,9 +284,9 @@
           </div>
           <div class="project-copy">
             <h3>Outbox Scheduler<span class="dot">.</span></h3>
-            <p class="tagline">Email campaign scheduler · not deployed yet</p>
+            <p class="tagline">Email campaign scheduler with a dashboard</p>
             <p>Pick a start time and it sends one email per recipient, keeping to an hourly limit and a minimum gap between sends. When a sender hits the limit, the remaining emails move to the next hour <em>in order</em>, and a Slack alert goes out if Slack is connected.</p>
-            <p><strong>Restarts don't lose the queue.</strong> Pending jobs wait in Redis, Postgres holds the source of truth, and on startup the worker re-queues anything missing. It needs an always-on worker, so for now it runs locally, sending through a test mail service rather than to real inboxes.</p>
+            <p><strong>Restarts don't lose the queue.</strong> Pending jobs wait in Redis, Postgres holds the source of truth, and on startup the worker re-queues anything missing. Search is typo-tolerant through Elasticsearch, and falls back to Postgres if that's down.</p>
             <ul class="chips"><li>TypeScript</li><li>Express 5</li><li>BullMQ</li><li>Redis</li><li>PostgreSQL</li><li>Elasticsearch</li><li>React 19</li></ul>
             <div class="actions">
               <a class="btn" href="https://github.com/Kruthin-Raj/Outbox-Scheduler" target="_blank" rel="noopener">Source</a>
